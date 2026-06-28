@@ -1,0 +1,2922 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>随心看单 - 书单与影单管理</title>
+    <meta name="description" content="简洁的个人书单与影单管理工具，支持离线使用和本地数据备份。">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="随心看单">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234f46e5'/%3E%3Cpath d='M128 132c48-16 88-8 128 24 40-32 80-40 128-24v250c-48-16-88-8-128 24-40-32-80-40-128-24V132Z' fill='none' stroke='white' stroke-width='30' stroke-linejoin='round'/%3E%3Cpath d='M256 156v250' stroke='white' stroke-width='30'/%3E%3C/svg%3E">
+    <style>/*! tailwindcss v4.3.1 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-green-600: oklch(62.7% 0.194 149.214);
+    --color-indigo-50: oklch(96.2% 0.018 272.314);
+    --color-indigo-100: oklch(93% 0.034 272.788);
+    --color-indigo-200: oklch(87% 0.065 274.039);
+    --color-indigo-300: oklch(78.5% 0.115 274.713);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-indigo-600: oklch(51.1% 0.262 276.966);
+    --color-indigo-700: oklch(45.7% 0.24 277.023);
+    --color-rose-50: oklch(96.9% 0.015 12.422);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-gray-50: oklch(98.5% 0.002 247.839);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
+    --color-gray-400: oklch(70.7% 0.022 261.325);
+    --color-gray-500: oklch(55.1% 0.027 264.364);
+    --color-gray-600: oklch(44.6% 0.03 256.802);
+    --color-gray-800: oklch(27.8% 0.033 256.848);
+    --color-gray-900: oklch(21% 0.034 264.665);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
+    --blur-sm: 8px;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0;
+  }
+  .inset-x-0 {
+    inset-inline: 0;
+  }
+  .inset-y-0 {
+    inset-block: 0;
+  }
+  .top-0 {
+    top: 0;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+  .right-0 {
+    right: 0;
+  }
+  .bottom-0 {
+    bottom: 0;
+  }
+  .left-0 {
+    left: 0;
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .my-1 {
+    margin-block: var(--spacing);
+  }
+  .-mt-1 {
+    margin-top: calc(var(--spacing) * -1);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-6 {
+    margin-top: calc(var(--spacing) * 6);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .mb-6 {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .hidden {
+    display: none;
+  }
+  .h-0 {
+    height: 0;
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-28 {
+    height: calc(var(--spacing) * 28);
+  }
+  .h-64 {
+    height: calc(var(--spacing) * 64);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-36 {
+    max-height: calc(var(--spacing) * 36);
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-0 {
+    width: 0;
+  }
+  .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
+  .w-64 {
+    width: calc(var(--spacing) * 64);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .w-px {
+    width: 1px;
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .min-w-0 {
+    min-width: 0;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .flex-shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-2 {
+    --tw-translate-y: calc(var(--spacing) * -2);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-y-full {
+    --tw-translate-y: 100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .scale-95 {
+    --tw-scale-x: 95%;
+    --tw-scale-y: 95%;
+    --tw-scale-z: 95%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize-none {
+    resize: none;
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-around {
+    justify-content: space-around;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .space-y-2\.5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-4 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-t-\[2\.5rem\] {
+    border-top-left-radius: 2.5rem;
+    border-top-right-radius: 2.5rem;
+  }
+  .rounded-b-\[2rem\] {
+    border-bottom-right-radius: 2rem;
+    border-bottom-left-radius: 2rem;
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-4 {
+    border-style: var(--tw-border-style);
+    border-width: 4px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-t-\[24px\] {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 24px;
+  }
+  .border-r-\[12px\] {
+    border-right-style: var(--tw-border-style);
+    border-right-width: 12px;
+  }
+  .border-l-\[12px\] {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 12px;
+  }
+  .border-gray-100 {
+    border-color: var(--color-gray-100);
+  }
+  .border-gray-200 {
+    border-color: var(--color-gray-200);
+  }
+  .border-white {
+    border-color: var(--color-white);
+  }
+  .border-t-rose-500 {
+    border-top-color: var(--color-rose-500);
+  }
+  .border-r-transparent {
+    border-right-color: transparent;
+  }
+  .border-l-transparent {
+    border-left-color: transparent;
+  }
+  .bg-black\/50 {
+    background-color: color-mix(in srgb, #000 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 50%, transparent);
+    }
+  }
+  .bg-black\/60 {
+    background-color: color-mix(in srgb, #000 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
+    }
+  }
+  .bg-gray-50 {
+    background-color: var(--color-gray-50);
+  }
+  .bg-gray-100 {
+    background-color: var(--color-gray-100);
+  }
+  .bg-gray-200 {
+    background-color: var(--color-gray-200);
+  }
+  .bg-gray-900 {
+    background-color: var(--color-gray-900);
+  }
+  .bg-indigo-100 {
+    background-color: var(--color-indigo-100);
+  }
+  .bg-indigo-500 {
+    background-color: var(--color-indigo-500);
+  }
+  .bg-indigo-600 {
+    background-color: var(--color-indigo-600);
+  }
+  .bg-indigo-700\/40 {
+    background-color: color-mix(in srgb, oklch(45.7% 0.24 277.023) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-700) 40%, transparent);
+    }
+  }
+  .bg-indigo-700\/50 {
+    background-color: color-mix(in srgb, oklch(45.7% 0.24 277.023) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-700) 50%, transparent);
+    }
+  }
+  .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/20 {
+    background-color: color-mix(in srgb, #fff 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+  .bg-white\/80 {
+    background-color: color-mix(in srgb, #fff 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
+  }
+  .bg-gradient-to-b {
+    --tw-gradient-position: to bottom in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-indigo-50\/50 {
+    --tw-gradient-from: color-mix(in srgb, oklch(96.2% 0.018 272.314) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-from: color-mix(in oklab, var(--color-indigo-50) 50%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-transparent {
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .object-cover {
+    object-fit: cover;
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  .pt-6 {
+    padding-top: calc(var(--spacing) * 6);
+  }
+  .pt-8 {
+    padding-top: calc(var(--spacing) * 8);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pr-8 {
+    padding-right: calc(var(--spacing) * 8);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pb-10 {
+    padding-bottom: calc(var(--spacing) * 10);
+  }
+  .pb-24 {
+    padding-bottom: calc(var(--spacing) * 24);
+  }
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
+  }
+  .pl-9 {
+    padding-left: calc(var(--spacing) * 9);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .text-amber-500 {
+    color: var(--color-amber-500);
+  }
+  .text-gray-300 {
+    color: var(--color-gray-300);
+  }
+  .text-gray-400 {
+    color: var(--color-gray-400);
+  }
+  .text-gray-500 {
+    color: var(--color-gray-500);
+  }
+  .text-gray-600 {
+    color: var(--color-gray-600);
+  }
+  .text-gray-800 {
+    color: var(--color-gray-800);
+  }
+  .text-gray-900 {
+    color: var(--color-gray-900);
+  }
+  .text-green-600 {
+    color: var(--color-green-600);
+  }
+  .text-indigo-200 {
+    color: var(--color-indigo-200);
+  }
+  .text-indigo-300 {
+    color: var(--color-indigo-300);
+  }
+  .text-indigo-600 {
+    color: var(--color-indigo-600);
+  }
+  .text-rose-500 {
+    color: var(--color-rose-500);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .placeholder-indigo-200 {
+    &::placeholder {
+      color: var(--color-indigo-200);
+    }
+  }
+  .opacity-0 {
+    opacity: 0%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-inner {
+    --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .drop-shadow-md {
+    --tw-drop-shadow-size: drop-shadow(0 3px 3px var(--tw-drop-shadow-color, rgb(0 0 0 / 0.12)));
+    --tw-drop-shadow: drop-shadow(var(--drop-shadow-md));
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  .group-hover\:text-indigo-600 {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        color: var(--color-indigo-600);
+      }
+    }
+  }
+  .group-hover\:opacity-100 {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        opacity: 100%;
+      }
+    }
+  }
+  .hover\:bg-gray-50 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-50);
+      }
+    }
+  }
+  .hover\:bg-gray-100 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-100);
+      }
+    }
+  }
+  .hover\:bg-gray-800 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-gray-800);
+      }
+    }
+  }
+  .hover\:bg-indigo-700 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-indigo-700);
+      }
+    }
+  }
+  .hover\:bg-rose-50 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-rose-50);
+      }
+    }
+  }
+  .hover\:bg-white\/30 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, #fff 30%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-white) 30%, transparent);
+        }
+      }
+    }
+  }
+  .hover\:text-indigo-600 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-indigo-600);
+      }
+    }
+  }
+  .hover\:text-rose-500 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-rose-500);
+      }
+    }
+  }
+  .hover\:text-white {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-white);
+      }
+    }
+  }
+  .hover\:shadow-md {
+    &:hover {
+      @media (hover: hover) {
+        --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+        box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+      }
+    }
+  }
+  .focus\:border-indigo-500 {
+    &:focus {
+      border-color: var(--color-indigo-500);
+    }
+  }
+  .focus\:ring-1 {
+    &:focus {
+      --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+  .focus\:ring-2 {
+    &:focus {
+      --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+  .focus\:ring-indigo-500 {
+    &:focus {
+      --tw-ring-color: var(--color-indigo-500);
+    }
+  }
+  .focus\:ring-white\/50 {
+    &:focus {
+      --tw-ring-color: color-mix(in srgb, #fff 50%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-ring-color: color-mix(in oklab, var(--color-white) 50%, transparent);
+      }
+    }
+  }
+  .focus\:outline-none {
+    &:focus {
+      --tw-outline-style: none;
+      outline-style: none;
+    }
+  }
+  .active\:scale-90 {
+    &:active {
+      --tw-scale-x: 90%;
+      --tw-scale-y: 90%;
+      --tw-scale-z: 90%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  .active\:scale-95 {
+    &:active {
+      --tw-scale-x: 95%;
+      --tw-scale-y: 95%;
+      --tw-scale-z: 95%;
+      scale: var(--tw-scale-x) var(--tw-scale-y);
+    }
+  }
+  .active\:scale-\[0\.99\] {
+    &:active {
+      scale: 0.99;
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+</style>
+    <style>
+        /* 旋转过渡动画：使用 cubic-bezier 让转盘减速效果更真实 */
+        .wheel-transition {
+            transition: transform 4.5s cubic-bezier(0.15, 0.85, 0.35, 1);
+        }
+        /* 隐藏滚动条 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #f3f4f6;
+            overscroll-behavior: none;
+        }
+        body {
+            color: #1f2937;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        button, [role="button"] {
+            touch-action: manipulation;
+        }
+        .app-shell {
+            width: min(100%, 28rem);
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .app-main {
+            min-height: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+        .app-header {
+            padding-top: max(1.25rem, env(safe-area-inset-top));
+        }
+        .app-footer {
+            padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+        }
+        .app-modal {
+            padding-top: max(1rem, env(safe-area-inset-top));
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+        .app-modal-panel {
+            max-height: min(88dvh, 46rem);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+        .backup-reminder-dot {
+            width: .45rem;
+            height: .45rem;
+            background: #f59e0b;
+            border: 2px solid #4f46e5;
+        }
+        .toast-enter {
+            opacity: 1 !important;
+            transform: translate(-50%, 0) !important;
+        }
+        @media (min-width: 48rem) {
+            body {
+                padding: 2vh 0;
+            }
+            .app-shell {
+                height: 96dvh;
+                border-radius: 1.25rem;
+            }
+        }
+        @media (max-width: 23rem) {
+            .app-header {
+                padding-left: .75rem;
+                padding-right: .75rem;
+            }
+            .app-title-text {
+                font-size: 1rem;
+            }
+            .header-action-label {
+                display: none;
+            }
+            .wheel-section {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+            .wheel-wrap {
+                width: 13.5rem !important;
+                height: 13.5rem !important;
+            }
+        }
+        @media (display-mode: standalone) {
+            body {
+                padding: 0;
+            }
+            .app-shell {
+                width: 100%;
+                height: 100dvh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell max-w-md mx-auto flex flex-col bg-white shadow-2xl relative">
+        
+        <header class="app-header bg-indigo-600 pb-4 px-4 rounded-b-[2rem] shadow-md sticky top-0 z-20">
+            <div class="flex justify-between items-center mb-4">
+                <h1 class="app-title-text text-xl font-bold text-white tracking-wide flex items-center gap-2">
+                    <span>✨</span> 随心看单
+                </h1>
+                <div class="flex items-center gap-2">
+                    <button onclick="openBatchModal()" class="bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-full transition-all active:scale-95 shadow-inner text-xs font-semibold" title="批量导入">
+                        <span aria-hidden="true">＋</span><span class="header-action-label ml-1">批量</span>
+                    </button>
+                    <button id="backup-button" onclick="openDataModal()" class="relative bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-full transition-all active:scale-95 shadow-inner text-xs font-semibold" title="备份与恢复数据">
+                        <span aria-hidden="true">⇩</span><span class="header-action-label ml-1">备份</span>
+                        <span id="backup-reminder-dot" class="backup-reminder-dot hidden absolute -top-0.5 -right-0.5 rounded-full"></span>
+                    </button>
+                    <button onclick="openAddModal()" class="bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-all active:scale-95 shadow-inner" title="添加">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="flex bg-indigo-700/50 p-1 rounded-xl">
+                <button id="tab-book" onclick="switchType(&#39;book&#39;)" class="flex-1 text-center py-2 rounded-lg text-sm font-medium transition-all duration-200 text-white bg-indigo-500 shadow-sm">
+                    📚 我的书单
+                </button>
+                <button id="tab-movie" onclick="switchType(&#39;movie&#39;)" class="flex-1 text-center py-2 rounded-lg text-sm font-medium transition-all duration-200 text-indigo-200 hover:text-white">
+                    🎬 我的影单
+                </button>
+            </div>
+
+            <div class="mt-3 relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                    <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </span>
+                <input type="text" id="search-input" oninput="handleSearch()" placeholder="搜索名称或简介..." class="w-full pl-9 pr-8 py-1.5 bg-indigo-700/40 text-white placeholder-indigo-200 text-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-white/50 transition-all">
+                <button id="search-clear" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-indigo-200 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="app-main flex-1 overflow-y-auto no-scrollbar pb-24">
+            
+            <div class="wheel-section flex flex-col items-center py-6 bg-gradient-to-b from-indigo-50/50 to-transparent relative">
+                <div class="wheel-wrap relative w-64 h-64 bg-white rounded-full shadow-xl p-3 border border-gray-100">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-2 z-10 drop-shadow-md">
+                        <div class="w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[24px] border-t-rose-500"></div>
+                        <div class="w-2 h-2 bg-rose-600 rounded-full mx-auto -mt-1 shadow-sm"></div>
+                    </div>
+                    <canvas id="wheel-canvas" width="232" height="232" class="w-full h-full rounded-full wheel-transition"></canvas>
+                    <button onclick="startSpin()" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full font-bold text-sm shadow-md active:scale-95 transition-all flex items-center justify-center border-4 border-white z-10">
+                        GO!
+                    </button>
+                </div>
+                <p class="text-xs text-gray-400 mt-3 tracking-wider">犹豫不决？让大转盘帮你决定下一项！</p>
+            </div>
+
+            <div class="px-4">
+                <div class="flex justify-between items-center mb-3">
+                    <h2 class="text-sm font-semibold text-gray-500 tracking-wider flex items-center gap-1">
+                        📋 清单总览 <span id="list-count" class="text-xs bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full font-bold">139</span>
+                    </h2>
+                    <span id="drag-tip" class="text-xs text-gray-400">🕒 长按列表项可拖拽排序</span>
+                </div>
+                
+                <div id="watchlist-container" class="space-y-2.5"></div>
+            </div>
+        </main>
+
+        <footer class="app-footer absolute bottom-0 inset-x-0 bg-white/80 backdrop-blur-md border-t border-gray-100 px-5 py-3 flex justify-around text-center shadow-lg z-10">
+            <div>
+                <div id="stat-total" class="text-lg font-bold text-gray-800">--</div>
+                <div id="stat-total-label" class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">当前总数</div>
+            </div>
+            <div class="w-px bg-gray-200 my-1"></div>
+            <div>
+                <div id="stat-pending" class="text-lg font-bold text-amber-500">--</div>
+                <div id="stat-pending-label" class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">未完成</div>
+            </div>
+            <div class="w-px bg-gray-200 my-1"></div>
+            <div>
+                <div id="stat-done" class="text-lg font-bold text-green-600">--</div>
+                <div id="stat-done-label" class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">已完成</div>
+            </div>
+        </footer>
+
+        <div id="add-modal" class="app-modal hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0">
+            <div class="app-modal-panel bg-white rounded-2xl w-full max-w-sm p-6 transform scale-95 transition-all duration-300 shadow-2xl">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-1">✨ 添加新看单</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">名称 <span class="text-rose-500">*</span></label>
+                        <input type="text" id="add-name" placeholder="例如：活着 / 盗梦空间" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">简介/想法（选填）</label>
+                        <textarea id="add-desc" rows="3" placeholder="写点为什么想看，或者它的标签..." class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label id="add-progress-label" class="block text-xs font-semibold text-gray-500 mb-1">阅读进度（选填）</label>
+                        <input type="text" id="add-progress" placeholder="例如：35% / 45分钟" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 mb-1">标签（可多选）</label>
+                        <div id="add-tags" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-6">
+                    <button onclick="closeAddModal()" class="flex-1 py-2.5 border border-gray-200 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 active:scale-95 transition-all">取消</button>
+                    <button onclick="submitNewItem()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium shadow-md active:scale-95 transition-all">确认添加</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="batch-modal" class="app-modal hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0">
+            <div class="app-modal-panel bg-white rounded-2xl w-full max-w-sm p-6 transform scale-95 transition-all duration-300 shadow-2xl">
+                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-1">📥 批量导入</h3>
+                <p id="batch-tip" class="text-xs text-gray-400 mb-2">每行一个条目，会自动去重并导入当前列表。</p>
+                <textarea id="batch-input" rows="8" placeholder="穷查理宝典&#10;原则&#10;美丽心灵&#10;绿皮书" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 resize-none"></textarea>
+                <div class="flex gap-3 mt-6">
+                    <button onclick="closeBatchModal()" class="flex-1 py-2.5 border border-gray-200 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 active:scale-95 transition-all">取消</button>
+                    <button onclick="submitBatchImport()" class="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium shadow-md active:scale-95 transition-all">开始导入</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-overlay" onclick="closeModal()" class="app-modal hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-end justify-center transition-all duration-300">
+            <div onclick="event.stopPropagation()" class="app-modal-panel bg-white w-full rounded-t-[2.5rem] max-w-md px-6 pt-8 pb-10 transform translate-y-full transition-all duration-300 shadow-2xl relative">
+                <div class="w-12 h-1.5 bg-gray-200 rounded-full absolute top-3 left-1/2 -translate-x-1/2"></div>
+                
+                <div class="flex gap-4 items-start mb-5">
+                    <img id="modal-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 112'%3E%3Crect width='80' height='112' fill='%23f3f4f6'/%3E%3Cpath d='M24 30h32M24 45h32M24 60h22' stroke='%239ca3af' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" alt="封面" class="w-20 h-28 object-cover rounded-xl shadow-md border border-gray-100 flex-shrink-0 bg-gray-50">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap gap-1.5 mb-2">
+                            <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+                            <span id="modal-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+                        </div>
+                        <h3 id="modal-title" class="text-xl font-bold text-gray-900 truncate leading-tight"></h3>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl p-4 mb-4">
+                    <h4 class="text-xs font-bold text-gray-400 mb-1.5 uppercase tracking-wider">简介 / 随笔心路</h4>
+                    <p id="modal-desc" class="text-sm text-gray-600 leading-relaxed max-h-36 overflow-y-auto no-scrollbar"></p>
+                    <div id="modal-tags" class="flex flex-wrap gap-1.5 mt-3"></div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-4 mb-6">
+                    <label id="modal-progress-label" class="block text-xs font-bold text-gray-400 mb-1.5 uppercase tracking-wider">阅读进度</label>
+                    <input id="modal-progress-input" type="text" oninput="setItemProgressFromModal(this.value)" placeholder="例如：35% / 45分钟" class="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500">
+                </div>
+                
+                <button onclick="closeModal()" class="w-full py-3 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-2xl text-sm shadow-md transition-all active:scale-[0.99]">
+                    我知道了
+                </button>
+            </div>
+        </div>
+
+        <div id="data-modal" class="app-modal hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 transition-all duration-300 opacity-0">
+            <div class="app-modal-panel bg-white rounded-2xl w-full max-w-sm p-6 transform scale-95 transition-all duration-300 shadow-2xl">
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-900">备份与恢复</h3>
+                        <p class="text-xs text-gray-400 mt-1">数据保存在当前浏览器中，请定期导出备份。</p>
+                    </div>
+                    <button onclick="closeDataModal()" class="p-2 rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600" title="关闭" aria-label="关闭">×</button>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="exportData()" class="w-full flex items-center gap-3 p-4 text-left bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 rounded-xl transition-colors active:scale-[0.99]">
+                        <span class="w-9 h-9 rounded-full bg-indigo-600 text-white flex items-center justify-center text-lg" aria-hidden="true">⇩</span>
+                        <span>
+                            <strong class="block text-sm text-indigo-700">导出 JSON 备份</strong>
+                            <span class="block text-xs text-indigo-500 mt-0.5">保存当前书单、影单和阅读状态</span>
+                        </span>
+                    </button>
+
+                    <button onclick="chooseImportFile()" class="w-full flex items-center gap-3 p-4 text-left bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl transition-colors active:scale-[0.99]">
+                        <span class="w-9 h-9 rounded-full bg-gray-800 text-white flex items-center justify-center text-lg" aria-hidden="true">⇧</span>
+                        <span>
+                            <strong class="block text-sm text-gray-800">导入 JSON 备份</strong>
+                            <span class="block text-xs text-gray-500 mt-0.5">按名称合并，不覆盖已有项目</span>
+                        </span>
+                    </button>
+                    <input id="data-import-input" type="file" accept="application/json,.json" class="hidden" onchange="importDataFile(event)">
+
+                    <button id="install-app-button" onclick="installApp()" class="hidden w-full items-center gap-3 p-4 text-left bg-green-50 hover:bg-green-100 border border-green-100 rounded-xl transition-colors active:scale-[0.99]">
+                        <span class="w-9 h-9 rounded-full bg-green-600 text-white flex items-center justify-center text-lg" aria-hidden="true">＋</span>
+                        <span>
+                            <strong class="block text-sm text-green-700">添加到桌面</strong>
+                            <span class="block text-xs text-green-600 mt-0.5">像普通应用一样快速打开</span>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="mt-5 p-3 bg-amber-50 border border-amber-100 rounded-xl text-xs text-amber-700 leading-relaxed">
+                    建议每月备份一次。更换手机、浏览器或清除浏览数据前，请先导出 JSON 文件。
+                </div>
+            </div>
+        </div>
+
+        <div id="app-toast" class="fixed left-1/2 bottom-24 z-[70] max-w-[calc(100%-2rem)] px-4 py-2.5 bg-gray-900 text-white text-sm rounded-xl shadow-xl opacity-0 pointer-events-none transition-all duration-200" style="transform:translate(-50%, .75rem)" role="status" aria-live="polite"></div>
+
+    </div>
+
+    <script>
+        // 初始种子数据
+       // 初始种子数据 (包含您提供的 139 本书)
+        const defaultData = {
+            book: [
+                {"id":1,"name":"《经济学原理-微观分册》","desc":"曼昆著。世界上最实用、最不枯燥且被最多名校选用的微观经济学教材。连对学院派极为挑剔的查理·芒格都对其高度评价。适合作为系统化学习一门新知识的开头，能够帮助读者紧密联系身边的生活现象与公司品牌案例。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":2,"name":"《宏观经济学》","desc":"曼昆著。在经济学专业里属于中级经济学。必须在读完微观经济学、建立扎实底层逻辑后再读宏观，顺序不可跳跃。阅读时需结合大量时政经济新闻，才能将宏观知识点连成一片。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":3,"name":"《中国宏观经济学》","desc":"徐高著。源自北京大学国家发展研究院的经典课程。读完西方经济学后，必须从中国视角进行对照。作者讲解通俗易懂，不故弄玄虚，看完能真正理解中国宏观经济的基本状况并看懂政策解读。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":4,"name":"《战略与路径》","desc":"黄奇帆著。基于作者2020年在复旦大学讲授的12堂经济学课。格局宏大，讲透了中国经济最重要的12个课题，读懂本书即可深刻理解“十四五”规划等国家战略。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":5,"name":"《分析与思考》","desc":"黄奇帆著。作为《战略与路径》的延伸与补充，集中攻坚宏观调控、基础货币、房地产发展、对外开放、中美贸易等六个国内最值得关注的核心问题。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":6,"name":"《十次危机》","desc":"温铁军著。稀缺的国内“经济实学”。系统串联了1949年至今中国所有的经济大事件与解决办法，讲明了经济周期的大话题，能让人看清国家大盘布局的高明之处。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":7,"name":"《从冷战到新冷战》","desc":"温铁军著。同样基于温铁军老师的课程，帮助读者穿透地缘政治与经济危机的表面，充分理解当下的世界局势，摆脱幼稚的观察视角。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":8,"name":"《当代中国经济改革教程》","desc":"吴敬琏著。高屋建瓴的经典之作。不仅系统地写明了中国四十年的改革国情，更难得的是真实记录了历史进程中推动者与反对者双方的声音，属于必读之作。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":9,"name":"《繁荣与衰退-美国经济发展史》","desc":"格林斯潘著。由执掌美联储19届、历经6届美国总统的传奇主席格林斯潘撰写。系统串联了美国从殖民期到特朗普时期的经济发展史，含金量极高，读来如电视剧般环环相扣，是建立全球化视野、读懂世界规则制定者思路的绝佳切入点。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":10,"name":"《时代变迁》","desc":"沃尔克著。由格林斯潘前一任美联储主席、被称为“通胀之父”的沃尔克回顾撰写。从当事人视角彻底解释了布雷顿森林体系从建立到崩塌的过程，以及美元霸权地位的形成，对理解通胀和通缩极为有益。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":11,"name":"《21世纪货币政策》","desc":"伯南克著。格林斯潘后一任美联储主席、2022年诺贝尔经济学奖得主的新作。全书深入浅出地讲透了中央银行决策的底层逻辑。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":12,"name":"《当音乐停止之后》","desc":"布林德著。作者曾任美联储副主席。书中以难得的当事人视角，对2008年次贷危机总结出了7个核心根源，读完本书基本无需再看其他书籍来理解这场经济危机。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":13,"name":"《亚洲大趋势》","desc":"乔·史塔威尔著。深入调研了日本、韩国、印尼、马来西亚、泰国、菲律宾、越南等地区。在当前“出海邻国”做生意（产品、服务、资本、肉身出海）的大趋势下，是了解海外市场环境的必备指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":14,"name":"《激荡三十年》","desc":"吴晓波著。记录了自1978年改革开放以来的中国商业史，聚焦一个个代表性 company 和人物。读来具有武侠小说般的澎湃感，能帮助创业者理清中国商业的发展进程，顺应时代大势选择事业赛道。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":15,"name":"《小米创业思考》","desc":"雷军著。含金量极高的创业复盘。讲透了互联网思维作为一种系统思维和管理模式，如何对咖啡（瑞幸）、玩具（泡泡玛特）等千行百业进行降维打击，打破了外界对传统创业的幼稚幻想。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":16,"name":"《段永平投资问答录》","desc":"段永平著。由雪球整理的段永平关于商业模式的公开讲话。段永平不仅连续创业成功（步步高、OPPO、VIVO等），做投资还挖掘了丁磊、黄峥。本书讲透了创业最关键的生死局——如何辨别并选择一个好的商业模式。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":17,"name":"《经营者养成笔记》","desc":"柳井正著。优衣库创始人、日本首富柳井正撰写，是消费品行业老板 and 高管人手一本的必备指南，讲透了经营者的核心操盘逻辑。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":18,"name":"《一胜九败》","desc":"柳井正著。雷军力荐的企业家传记。真实记录了优衣库在无数次失败中迭代、最终摸索出正路的创业历程，对创业者的精神具有极大的震撼力，能让人开始正视创业这件事。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":19,"name":"《富甲美国》","desc":"山姆·沃尔顿著。沃尔玛创始人临终前一年写就的自传，刘强东作序推荐。全书如同智者拉着年轻人拉家常，充满了老一辈企业家对事业的纯粹热爱与感恩之情，展现了一个创业者纯粹的一辈子。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":20,"name":"《一只小鸟告诉我的事》","desc":"比兹·斯通著。Twitter联合创始人撰写。极其真诚地记录了一颗纯粹的创意之心，表明真正成功的创业者往往不是对成功饥渴，而是发自内心喜爱做事、享受过程。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":21,"name":"《从0到1》","desc":"彼得·蒂尔著。PayPal创始人、硅谷创投教父的作品。全书立足于大眼界，着重探讨如何避免竞争、如何发现新市场等战略级思维方式。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":22,"name":"《经营管理全集》","desc":"松下幸之助著。松下电器创始人的全部日志和复盘笔记。全书共五本，内容详实。松下集团甚至以此为基础做出了AI模型供管理者头脑风暴。适合作为“陪伴式书籍”，在心烦意乱时翻阅以回归商业本质。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":23,"name":"《创新者的解答》","desc":"克莱顿·克里斯坦森著。相较于讲大企业如何防守的《创新者的窘境》，本书专注于解答小企业如何突出重围、建立护城河。书中关于本田小摩托新渠道、哪些工作可外包、如何避免货物化的论述极具启发性。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":24,"name":"《精益创业》","desc":"埃里克·莱斯著。硅谷推崇的“车库创业”核心思维。讲述小企业在资源有限时，如何从MVP（最小可行性产品）开始，稳扎稳打地完成从0到1的孵化。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":25,"name":"《精益创业实战》","desc":"阿什·莫瑞亚著。《精益创业》的落地实操版。详细记录了作者如何在外实践精益创业思维，两本书搭配阅读刚好兼顾理论与实践。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":26,"name":"《重新定义公司》","desc":"埃里克·施密特著。谷歌前CEO施密特撰写，张一鸣推荐，属于互联网公司老板人手一本的管理与运营圣经。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":27,"name":"《格鲁夫给经理人的第一课》","desc":"安迪·格鲁夫著。英特尔传奇掌门人格鲁夫唯一的管理学著作，美团创始人王兴曾表示自己读完此书才开悟管理。格鲁夫兼具微观运营与宏观大局观，本书定下了PC时代乃至整个互联网行业的管理规则。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":28,"name":"《关乎天下》","desc":"关明生著。作者曾任阿里巴巴总裁兼COO。专门解决中小企业如何避免老板天天干活、又累又不赚钱、老板一休息企业就停摆的窘境，极具实操性。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":29,"name":"《创业维艰》","desc":"本·霍洛维茨著。本书揭示了创业的B面，专注于泼冷水和做思想准备。详细讲述了如何裁员、如何转型、活不下去时该怎么办等必然会遇到的麻烦事，是创业者的理性预防针。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":30,"name":"《创业之殇》","desc":"David Feinleib著。一本帮助创业者保持冷静的“避坑清单”，作为理性外脑，指导创业者对照实际情况进行风险自查。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":31,"name":"《大败局》","desc":"吴晓波著。记录了中国商业史上著名的失败企业案例（如瀛海威、爱多DVD等）。通过研究前人犯过的错误吸取教训，并展示了“失败只是学习迭代的过程，并非终结”的底层逻辑。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":32,"name":"《大败局2》","desc":"吴晓波著。聚焦健力宝等更具时代痛感的企业案例，深入剖析企业做大之后如何平衡错综复杂的各方利益关系，是一部中国企业痛定思痛的警示录。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":33,"name":"《十亿美金的教训》","desc":"林军著。由资深IT媒体人记录的中国互联网行业最出名的十个失败案例。印证了“成功的原因各不相同，失败的原因总结起来就那么几个”的规律，比盲目看成功案例更有用。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":34,"name":"《微信背后的产品观》","desc":"张小龙著。中国产品经理第一书。由微信创始人张小龙的内部培训资料整理而成，字字珠玑，写透了一个好产品背后的哲学、境界与高级审美。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":35,"name":"《李想产品实战16讲》","desc":"李想著。汽车之家、理想汽车创始人李想的实战课程。对于创业者在实际业务中如何做定位、如何与用户建立高频共识，具有极强的实战启发。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":36,"name":"《真需求》","desc":"梁宁著。引导创业者穿透行业局限，往更广的方向思考产品的“功能价值、情感价值、资产价值”，并拆解了不同商业遵循的四大模型。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":37,"name":"《俞军产品方法论》","desc":"俞军著。百度、滴滴背后的国民级产品经理传奇之作。将作为产品经理该思考的问题、如何根据“场景”打造产品以及挖掘培养人才的框架列得清清楚楚。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":38,"name":"《鞋狗》","desc":"菲尔·奈特著。耐克创始人唯一的自传。真实记录了一个 brand 诞生的全部过程，看耐克如何通过绑定跑步概念和情感附加值，一步步做到品牌境界之最。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":39,"name":"《Little Black Stretchy Pants》","desc":"Chip Wilson著。Lululemon创始人撰写。详细解答了面对耐克、阿迪等巨头时，一个新兴品牌如何通过切入“瑜伽”新兴场景和“超级女孩”人群建立精准定位。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":40,"name":"《上瘾》","desc":"尼尔·亚历山大著。从心理学角度结合实际，讲清用户为什么会依赖你的产品。其“上瘾模型”不仅可用于产品设计，还能用来设计自己的无痛自律。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":41,"name":"《任天堂的体验设计》","desc":"玉树真一郎著。任天堂的游戏体验大师之作。如果想设计一个好的精神产品、社群、自媒体或者为实物品牌注入无法替代的情感价值，本书是必读课。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":42,"name":"《启示录》","desc":"马蒂·卡根著。产品经理的经典入门与进阶书，从人员、流程到产品全方位讲透。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":43,"name":"《用户体验要素》","desc":"Jesse James Garrett著。全书给出了极其优秀的逻辑框架（表现层、框架层、结构层、范围层、战略层）。它不仅教人做Web产品，更是一本教人如何主导项目、成为项目经理的思维指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":44,"name":"《用户体验度量》","desc":"特里斯著。一本高实用的工具书，适合在平时运营遇到麻烦时放置案头、随时查阅。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":45,"name":"《简约至上》","desc":"Giles Colborne著。交互设计入门及原则书。创业者即使不亲自做设计，也必须以此作为与产品经理、工程师进行高效沟通的共同语言。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":46,"name":"《定位》","desc":"艾·里斯、杰克·特劳特著。品牌领域的基石之作。阐述了如何通过准确的定位，在细分赛道中进入消费者的“大脑心锚”，避免做出市场觉得可有可无的产品。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":47,"name":"《21世纪的定位》","desc":"邓德隆著。《定位》理论在我国市场的实战案例拆解，必须与经典理论连起来看，才能将经典转化为实际操作。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":48,"name":"《升级定位》","desc":"冯卫东著。更符合中国当前市场现状的升级版定位理论，含金量极高，聚焦于实际落地。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":49,"name":"《超级符号就是超级创业》","desc":"华杉、华板著。拆解国内顶尖营销咨询公司华与华的核心心法。其“文化母体/超级符号寄生”的招数以及对流量的清醒认知，极其适合品牌建设。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":50,"name":"《参与感》","desc":"黎万强著。小米的内部营销手册。开创了将用户的意见和共识提前引入初创公司的“参与感营销”，是新时代如何跟用户玩在一起、共同建立品牌的官方面相。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":51,"name":"《如何让他买》","desc":"亚当·费里尔著。由操盘“冰桶挑战”的营销大师极力推荐。全书彻底解构了消费者的购买心理，案例极其丰富，能为营销人员提供源源不断的落地方案。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":52,"name":"《影响力》","desc":"罗伯特·西奥尼迪著。查理·芒格最推崇的实用心理学名作。全书站在共赢的角度讲清了人是如何被影响的，不仅能指导商业营销，更能提升日常生活中与人打交道的视野和效率。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":53,"name":"《The Culting of Brands》","desc":"Douglas Atkin著。视角极其独特，讲述如何用宗教角度做品牌。作者后被Airbnb挖走成为首席社群内容官，是一本不可多得的教人如何做精神产品和社区文化的启蒙书。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":54,"name":"《疯传》","desc":"乔纳·伯杰著。深入探讨思想、产品、行为是如何在人群中传播的。想要为产品注入精神附加值、做博主、做社群、做意见领袖，必须跳过营销看传播学。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":55,"name":"《引爆点》","desc":"马尔科姆·格拉德威尔著。与《疯传》并称。特别适合做中介性质创业、MCN、社群以及商会的创业者阅读。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":56,"name":"《很久很久以前》","desc":"玛格丽特·马克著。扬罗必凯广告公司总裁撰写，教人如何运用经典的“神话原型”讲出深植人心的品牌故事。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":57,"name":"《如何让品牌直击人心》","desc":"玛格丽特·马克著。接上本，详细讲明了品牌如何实现人格化，以及什么样的调性能精准吸引什么样的目标消费者。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":58,"name":"《文化战略》","desc":"道格拉斯·霍尔特著。说明了如何利用亚文化的发展过程来构建符合时代大势的品牌，适合结合《鞋狗》和Lululemon的案例一起研读。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":59,"name":"《第四消费时代》","desc":"三浦展著。系统梳理了日本进入低欲望、消费降级三十年间的品牌演变。为我们在当前宏观环境下如何创造出类似无印良品、优衣库等适合本土新时代的伟大品牌提供了先机启示。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":60,"name":"《流量池》","desc":"杨飞著。由操盘过神州专车、瑞幸咖啡等高增项目的实战派撰写。全书极具实战性，面对面传授在细分赛道实现快速增长与流量转化的秘密。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":61,"name":"《回头客策略》","desc":"谢佳华著。传奇鞋类电商网站Zappos创始人撰写。详细拆解了其年销售额超10亿、连马云都赞赏的高复购率背后，网站是如何做用户留存与回头客经营的。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":62,"name":"《增长黑客》","desc":"详细拆解了硅谷最火的增长模型，涵盖搭建增长团队、寻找Aha时刻、确定增长杠杆以及快速测试拉新、激活、留存、变现的完整闭环。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":63,"name":"《硅谷增长黑客实战笔记》","desc":"曲卉著。结合了硅谷增长经验与国内创业公司实际情况的实战笔记，比经典理论更接地气。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":64,"name":"《极简增长》","desc":"彭志强著。专注于探讨在经济放缓时，企业如何聚焦资源、做减法、实现轻运营和重智慧的极简增长。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":65,"name":"《精益数据分析》","desc":"阿里斯泰尔·克罗尔著。将互联网的6种商业模式各自应该关注的核心数据、指标和发力标准讲得一清二楚，适合搭配精益创业一起看。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":66,"name":"《拉新》","desc":"加布里埃尔·温伯格著。穷尽了拉新的所有渠道与落地方法。读者在看书时极易对照实际业务激发出上百个获客灵感。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":67,"name":"《关系飞轮》","desc":"徐志斌著。专注于如何搭建企业的私域蓄水池。教人如何维护好已有用户，让用户推荐用户，形成免费且高黏性的流量池。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":68,"name":"《小群效应》","desc":"徐志斌著。承接上本，深入探讨如何打造“小、亲密、高复购、高客单价、高信任”的小而美私域模型。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":69,"name":"《直播电商的逻辑》","desc":"楚燕来等著。从成体系的逻辑讲清直播电商的运转框架。无论是做买手、开店还是找达人带货，都能先从背后的底层逻辑上获得指导。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":70,"name":"《流媒体时代》","desc":"迈克尔·D·史密斯著。从更高维度讲述整个流媒体和数字娱乐新媒体时代的底层运作逻辑。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":71,"name":"《财务报表分析必修课》","desc":"张新民著。由对外经贸大学原副校长、格力独立董事张新民讲授。专门帮助创业者学会看懂报表、看清业绩虚实、管理绩效并提前洞察财务风险。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":72,"name":"《从报表看企业》","desc":"张新民著。接上本的进阶财务课程。能帮助没有会计基础的经营者迅速掌握报表核心逻辑，结合投资中的“毛估估法”能大幅提升对企业价值的判断水平。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":73,"name":"《经营与会计》","desc":"稻盛和夫著。又称“会计的实学”。阐述了日本经营之神对会计如何深度服务于企业经营的顶层理解，强调决算表是经营者的“成绩单”。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":74,"name":"《中小企业财务报表分析》","desc":"张新民著。最适合中小企业经营者与创业者落地的实操财务课程。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":75,"name":"《企业财税合规实战入门》","desc":"宋槿篱著。创业者必须要看的财税合规红线与防范指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":76,"name":"《电商财税合规一本通》","desc":"春戈著。专门针对电商、直播、线上开店行业的财税合规实务指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":77,"name":"《创业投资法律手册》","desc":"杨春宝著。由入驻创业园区的专业律师撰写。将所有真实的创业法律问题按公司设立、股东股权、对赌、并购、股权激励等情景进行了案例化整理，是实用的防踩坑指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":78,"name":"《什么是金融》","desc":"米歇尔·德赛著。哈佛大学的经典金融课。极其简单清楚地讲明了公司金融的本质，属于如果只读一本金融书的必选之作。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":79,"name":"《公司金融》","desc":"对外经贸大学著。适合喜欢听课的读者的慕课课程，可作为宏观与微观金融之间的衔接。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":80,"name":"《金融经济学25讲》","desc":"徐高著。徐高老师的又一门热门课。帮助读者跳出单一的公司金融框架，全面理解整个金融市场的运作机理。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":81,"name":"《公司理财》","desc":"达摩达兰著。投行界全员膜拜的顶级课程，包含对企业估值、会计和建模最深刻的推演，任何和金融相关的疑问都可在此找到权威解答。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":82,"name":"《穿越寒冬》","desc":"史蒂夫·霍夫曼著。硅谷老兵撰写，非常适合在资本寒冬环境下阅读。不仅讲如何融资，更详细解答了融不到钱时如何自力更生、组建团队和识别投资人真假。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":83,"name":"《超级天使投资》","desc":"戴维·罗斯著。硅谷老牌天使投资人撰写。换位思考，直接向创业者揭示天使投资人如何看项目、如何给钱，以便创业者能顺利拿到早期资金。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":84,"name":"《风险投资的游戏》","desc":"布拉德·菲尔德著。融资前的必学之书。全方位揭秘风险投资的条款清单（Term Sheet），防止创业者因不懂条款盲目签约而反欠巨额债务。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":85,"name":"《股权融资》","desc":"桂曙光著。由中国本土投资人基于国内条道（如FA、过桥资金、对赌协议等）撰写的融资指南，帮助创业者平稳与天天经手资本的投资人过招。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":86,"name":"《创业之初你不可不知的融资秘密》","desc":"桂曙光著。补充上一本，进一步系统拆解了中国本土特有的融资生态与实操秘密。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":87,"name":"《给你一个亿你能干什么》","desc":"查立著。被柳传志评价为“大实话”的佳作。全书文笔流畅幽默，属于热点博客合集性质，比普通教科书更好读，能帮助创业者规避很多资本套路。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":88,"name":"《一本书看透股权架构》","desc":"李利威著。专注于企业内部分钱与资源置换。股权是创业者最初拥有的核心武器，本书详细说明了如何用股份去换资金、换核心团队与卓越人才，避免内部因股权不明导致内讧。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":89,"name":"《股权是1》","desc":"王坤著。同样专注于分股权的实操指南，较上一本而言，在具体执行和工具应用上更为细致实用。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":90,"name":"《股权战争》","desc":"苏飞龙著。真实记录了17个因为股权分崩离析的经典案例（从阿里雅虎到真功夫等）。全书像纪实纪功小说，能让创业者在别人的战争中不吃一堑、长一智。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":91,"name":"《穷查理宝典》","desc":"查理·芒格著。商业认知与人生的终极指引。汇集了芒格所有的公开演讲与访谈，讲透了诸如“永不把自己当成受害者”、“每年否定自己最坚持的认知”等普世智慧，读懂并真诚践行，能彻底改变人生轨迹。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":92,"name":"《高效能人士的七个习惯》","desc":"史蒂芬·科维著。大厂创始人极力推崇的团队必读书。系统传授了学校没教过的合格成年人特质：积极主动、以终为始、要事第一、双赢思维、知彼解己、统合综效，帮助创业者掌握自身命运，摆脱弱者思维。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":93,"name":"《学会提问》","desc":"尼尔·布朗著。王兴要求团队必读的书目。学会提问在当下有三大好处：一是成为操控AI时代最核心的提示词（Prompt）技能；二是能通过精准提问自学任何领域的知识；三是大幅提高沟通效率、清晰表达核心需求。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":94,"name":"《金字塔原理》","desc":"芭芭拉·明托著。顶级麦肯锡思维训练工具。能清晰梳理思考路径，让创业者的商务沟通、白板推演和投资路演极具逻辑性与说服力，拒绝冗长繁复。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":95,"name":"《创造时间》","desc":"杰克·纳普等著。由Google风投“设计冲刺”流程发明者与YouTube首席设计师联合撰写。提供了一套屏蔽杂事、将注意力高效聚焦在最有价值事情上的硅谷精力管理方法。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":96,"name":"《OKR》","desc":"保罗·R·尼文著。李想极力推荐的目标管理核心工具。OKR不仅是一个管理流程，更是企业内部如何找出目标、达成共识的落地工具，能帮助创业者解决团队协作阻力、无法落地的痛点。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":97,"name":"《这就是OKR》","desc":"约翰·杜尔著。著名投资人约翰·杜尔撰写。记录了他从英特尔接触OKR，并将其开源分享给谷歌、亚马逊、脸书等50多家公司的实践过程，展现了杰出商业组织的开源思想。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":98,"name":"《不拘一格》","desc":"里德·哈斯廷斯著。网飞创始人亲述。展示了一个极具创造力的现代企业文化天花板：去掉任何油腻的人际关系与辛劳的假工作，不取悦老板，只给出最坦诚的想法，用高自由度匹配高责任担当。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":99,"name":"《奈飞文化手册》","desc":"帕蒂·麦考德著。网飞前CHO撰写。明确指出优秀团队文化的准则：只招成年人、按价值付薪、用事实捍卫观点、岗位必须高度匹配。创业者自身的品行就是公司的因，本书是打下企业文化基础的必读指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":100,"name":"《黄霑创意思维课》","desc":"黄霑著。香港四大才子之一、词圣兼传奇广告人黄霑的讲座精选。书中传授了多种高效产生创意的系统方法，帮助创业者激活大脑宝藏，在设计精神、广告和实物产品时能量产创意。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":101,"name":"《自然哲学的数学原理》","desc":"在牛顿之前，有伽利略、笛卡尔、开普勒三位科学先驱。伽利略提出了运动的相对性、运动的合成和自由落体的法则；笛卡尔讨论了惯性原理的动量守恒法则；开普勒提出了行星运动三定律。不过在牛顿之前，天体运动和地上运动是被分开来考虑的。牛顿的主要工作是将天体和地上的运动研究成果统一起来，并从数学上给予适当的证明。《自然哲学的数学原理》给出了著名的牛顿运动三大定律以及引力和距离的平方反比关系，构建了一个完整的经典力学体系。全书按照几何学的形式，以一种公理化的体系写成。科学史和人类文明史上，《自然哲学的数学原理》占据了极其重要的位置。毫不夸张地说，没有《自然哲学的数学原理》，就没有现代工业文明。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":102,"name":"《深奥的简洁》","desc":"尽管现代科技飞速发展，我们的生活还是避免不了突如其来的意外事件：地震、股市震荡，以及常常出现失误的天气预报。然而，生命本身也是非常复杂的现象，生活在千变万化的世界中，我们又该如何看待呢？在《深奥的简洁》中，科普大师葛瑞本解释了蝴蝶效应、盖娅理论，以及各种关于复杂与混沌的概念，并向我们说明：复杂，其实很简单，即使是看来完全随机的行为深处，也只是遵从简单的因果规律。从地球起源，到混沌与复杂如何与宇宙各方面紧密地交织在一起，并以相同的方式掌控了生命与银河的演化，以及地球外是否还有生命存在，这本书对这些问题都一一作了解答。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":103,"name":"《自私的基因》","desc":"我们从哪里来，又将到哪里去？生命有何意义，我们该如何认识自己？这本书正是从这些问题出发，展开了论述。任何生物，包括我们自己，都只是求生的机器。在书中，复制、变异和淘汰三种简单机制可以演变出诸多生命现象，这就是认知科学的魅力。道金斯用简明通俗的形式，第一次把根据自然选择的社会学说这一部分充满趣味地介绍给大家。他提出：“我们生来是自私的。人类窥见了社会关系中基本的对称性和逻辑性，在我们有了更充分的理解之后，我们的政治见解会重新获得活力，从而对心理学的科学研究提供理论上的支柱。”当然，也正是在这个过程中，我们会对我们所受的苦难的根源有更多、更深的理解。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":104,"name":"《物种起源》","desc":"在芒格的生活、学习和决策方法中，关于查理的商业模式，以及这种伟大的商业模式是如何来的，我们可以从他推荐的阅读书目中看出一些端倪。达尔文早在19世纪30年代末期就形成了他的物种进化理论，但直到1859年，他才出版了他的巨著《物种起源》。达尔文认为，任何对人类起源提出新解释的科学理论都将会遭遇广泛的歧视，所以他在公开发表他的理论之前，先谨慎地对各种可能出现的反驳进行了准备。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":105,"name":"《第三种黑猩猩》","desc":"在自然界，人类与猩猩的关系最近，基因的差异不到2%。人类与猩猩应属同一类目，黑猩猩只有两种，因此称人类是第三种猩猩也不为过。但人类如何变成世界的征服者，进而霸占这个世界绝大部分的资源？本书是人类这个物种数百年来的自然演化史。作者检视人类进化的过程，从语言、性行为和生命周期的角度，探讨人类与其他动物何以不同。全书充满令人好奇的问题，让读者重新认识自以为了解的人类。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":106,"name":"《语言本能》","desc":"史蒂芬·平克以其深厚的语言学、认知神经学和进化心理学知识，证明了这样一个事实，即“语言能力是人类的本能”。他知道一般人对于语言学问题的困惑何在，真实地说明了我们只要张开嘴、发出声音，就可以把心中的想法传达到对方心中，而我们常常忘了这种能力其实是个奇迹。语言的复杂性常常让语言学家困扰，这也正是源于语言是人类本能的第一个原因。即便是没有口头语言的人，还可以有思想语言，因而习得语言就是知道如何将思想语言翻译成一串字词，或将字词转换成思想。每个人头脑中都有字和概念的组合，这套规则可以把字组合起来，并将概念之间的关系传递出去。平克用令人信服且生动有趣的例证，展示了一场常识对谬论的彻底胜利。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":107,"name":"《基因组》","desc":"人类基因组23对染色体的图谱绘制或许是21世纪迄今为止最重大的科学发现。它重新塑造了我们对疾病、寿命和自由意志的理解。《基因组》这本书全面解析了这一重大发现可能会有的深远影响。全书分23章，每一章会在23对染色体中的一对上挑选一个新近发现的基因，并讲述其故事。通过这种方式，作者介绍了人类这个物种从生命出现之初到未来生物学前沿的历史。书中探讨了由于基因组的图谱绘制而出现的科学、哲学以及伦理议题，这些将帮助我们每个人理解这一里程碑式的科学发现对人类意义。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":108,"name":"《枪炮、病菌与钢铁》","desc":"作为一本关于人类发展史的书，它讨论了一个很诱人的问题：为什么在近代把美洲人、亚洲人、澳洲人挨个入侵一遍的是欧洲人，而不是澳大利亚土著，不是印第安人，不是新几内亚人，也不是非洲人，甚至也不是在工业革命前在世界占主导地位的中国呢？从这个问题开始，作者试着从人类走出非洲开始，从走向每片大陆的时间切入，把农业的兴起、大型食草哺乳动物的驯服、发明和技术的传播速度作为主要讨论对象，对这个问题进行了阐释。贾雷德·戴盟德作为演化生物学家，解释了事实上有助于形成历史最广泛模式的环境因素，以震撼人心的力量摧毁了以种族主义为基础的人类史理论。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":109,"name":"《崩溃》","desc":"在复杂的环境问题面前，为什么有些人类社会崩溃了？有些却成功存活下来？正是带着这样的问题，书中以对失败的比较案例研究，试图为当今的人类社会提供一条生存与发展之道。在“过去社会”部分，该书讲述了一个个发人省思的失败故事。其中，有对复活节岛 and 玛雅文明这样经典案例的创新分析，也有对维京人殖民浪潮中两种截然不同命运的精彩叙述：冰岛的维京社会克服恶劣环境，成为当今世界人均收入最高的国家之一；而格陵兰岛上的维京社会，却因为错误的决策，在与土著人的竞争和挑战面前溃不成军。在“现代社会”部分，作者分析了发生在卢旺达的种族大屠杀，并跳脱了宗族仇恨和宗教歧视的框框，将其放入一个小型社会发生全面崩溃的视角下，加以全新解读。对于生活在同一个岛屿上的两个民族：多米尼加和海地，两种不同的国家命运给第三世界国家的发展思考提供了启示。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":110,"name":"《生活在极限之内》","desc":"熟悉经济学的朋友都听说过著名的“公地悲剧”理论：以公共利益为代价的个人获利将会使得村庄的公共牧场被过度放牧，因为每个牧人都想放养更多的牲口，过度放牧的结果由所有牧人承担，而增加牲口的利益则为个体牧人所有。提出“公地悲剧”理论的人，正是这本书的作者，杰出的生态哲学家加勒特·哈丁。哈丁将“公地悲剧”理论运用于全球生态问题，认为长期以来的先污染一个地方然后再迁往他处的做法已经行不通了。人类的存在已经遍及地球，无处可逃。在哈丁看来，全世界仿佛置身于一只救生艇之中，而这只救生艇所能够容纳的人数是有上限的，超过就会沉没。传统上人们对无极限增长的乐观相信忽略了重要的一点：地球的承载能力是有限的。因此，控制人口数量刻不容缓。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":111,"name":"《苏格兰：现代世界文明的起点》","desc":"17世纪末，苏格兰还是欧洲最贫穷、最落后的国家之一，却奇迹般地在18世纪中叶迸发出惊人的能量，出现了经验主义哲学家休谟、自由经济的鼻祖亚当·斯密、影响欧洲浪漫主义深远的斯科特爵士、改良蒸汽机的瓦特等近代文明史中的巨人的身影。今日观之，举凡政治、法律、教育、科学、医学、建筑各领域，当时的苏格兰都是人才辈出。苏格兰不仅成为大不列颠帝国的中流抵柱，更随着“大西洋时代”的脚步，将其文明成就远播欧洲之外，启动全世界朝现代文明转向。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":112,"name":"《国富国穷》","desc":"这本书回答了今天人们最感兴趣、同时也争议最大的一个问题：为什么一些国家成功实现了经济发展，而另一些国家却深陷贫穷的泥淖？作者批判、发展了斯密《国富论》的基本观点，将地理、历史、科技、哲学、宗教、国际政治、文化等因素综合在一起，多层次地分析了财富创造、国家兴衰更替的根本原因，提出了人类应该吸取历史教训，创造性地走出一条人、自然与社会协调发展的新路。这本书因其主旨宏大，思想精深，而被誉为“新《国富论》”。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":113,"name":"《蜜蜂的寓言》","desc":"《蜜蜂的寓言》一书的核心，是道出了西方思想史上著名的曼德维尔悖论，即“私人恶德即公共利益”。从“人是自私自利的”这一观点出发，曼德维尔认为，在人品美德和商业社会之间存在着根本张力。因此，在他看来，所谓的试图以道德说教为手段，以“公共精神”为基础，建立一个美好繁荣的社会是不现实的。因为“不是人之美德和良善，而是制度性规则使道德品行不好的人也能为社会的福祉服务；而制约人们自私的恶行的绝大多数制度 and 规则，都是在充满罪恶和欺骗的商业行为的人类实践中产生”。曼德维尔的思想引起许多争议，该书18世纪在英国出版后，曾引起轩然大波，招致欧洲思想界乃至社会各界的批判。但尽管如此，这本书在西方思想史上的影响却还是不可小觑，影响了休谟、亚当·斯密和哈耶克等大师。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":114,"name":"《经济增长的道德意义》","desc":"在做了大量细致的跨学科研究之后，弗里德曼最终指出：增长，而不仅仅是生活水平，是在第三世界政治与社会自由化的关键。但是，他也警告说，即便是像美国这样富裕的国家，一旦收入增长长期停滞，民主价值也会处于危险之中。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":115,"name":"《政治经济学及赋税原理》","desc":"《政治经济学及赋税原理》批判继承了亚当·斯密的劳动价值论，并以此为基础阐述了工资、利润和地租的相互关系，以及货币理论、对外贸易中的比较成本学说、赋税的一般原理和原则。在李嘉图看来，人类行为的准则是个人利益，是追求个人功利，即寻求快乐和避免痛苦，而追求个人利益同整个社会的利益是一致的，符合社会最大多数人的最大幸福。他实际上是站在工业资产阶级立场上，把资本家追求利润的个人利益与生产发展、社会财富增加和社会进步看作是一致的。不过，这种研究方法带有形而上学的片面性，把资本主义生产关系和制度看作是永恒的、不变的。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":116,"name":"《经济学原理》","desc":"哈佛大学经济学教授曼昆的《经济学原理》是目前国内市场上最受欢迎的经济学教材，分“微观经济学”和“宏观经济学”两册。它的最大特点是“学生导向”，与同类教科书相比，本书更强调经济学原理的应用和政策分析，而不是正式的经济学模型。作者在大部分章节里都提供了案例，以说明经济学原理如何应用于现实经济学问题的分析。为了使读者懂得什么是生活中的经济学，作者在书中还提供了大量的“新闻摘录”。该书已被翻译成20多种语言。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":117,"name":"《富裕社会》","desc":"在书中，加尔布雷思以“富足社会”与“传统智慧”扩展了经济学的语言，指出了现代富足社会背后隐藏的严重问题，如公共生活与私人生活标准间的资金与行动分配不均，以及环境问题的重要性。作者加尔布雷思笔下的“富裕社会”，可以理解为一个经济不断发展的社会，这个社会已经具有消灭贫困和流离失所的力量，只不过为了避免打击那些创造了大量财富的阶层的发展积极性，这样一个“富裕社会”漠视调节社会收入分配的重要性。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":118,"name":"《国民财富的性质和原因的研究》","desc":"1776年，《国民财富的性质和原因的研究》（简称《国富论》）出版，这是经济学之父亚当·斯密在亲赴欧洲各地考察之后，撰写的一部改变人类历史的创世巨著。那正是英国资本主义的成长时期，英国手工制造业正在开始向大工业过渡，而英国产业的发展在很大的程度上还受着封建制度残余和流行一时的重商主义政策的束缚。年轻的英国资产阶级，为了扫除前进道路上的障碍，正迫切要求一个自由的经济学说体系，为它鸣锣开道。亚当·斯密的《国富论》，就是在这个历史时期，肩负着有这样的阶级历史任务而问世了。这部书总结了近代初期各国资本主义发展的经验，并在批判吸收了当时有关重要经济理论的基础上，就整个国民经济运动过程作了较系统、较明白的描述。它不但对于英国资本主义的发展，直接产生了重大的促进作用，而且对世界资本主义的发展来说，恐怕也没有任何其他一部资产阶级的经济学著作，曾产生那么广泛的影响。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":119,"name":"《怎样选择成长股》","desc":"本书分三个部分阐释了以增长为导向的投资方法。第一部分是“怎样选择成长股”，包括调查上市公司的“闲聊法”、寻找优良普通股的“15个要点”、何时买进卖出、投资人“五不”原则和投资人“另五不”原则等内容。第二部分具体分析了保守型投资的四个要素，告诉新老投资者如何长期抱牢成长股而不必冒太大的风险。第三部分是“发展投资哲学”，详述了作者如何从半个世纪的商业经验中发展出自己独特投资哲学的过程。菲利普·A.费舍是广受华尔街推崇和敬重的投资家，他在40年前提出自己的投资哲学，如今依然被多数人奉为投资理财圣经。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":120,"name":"《向格雷厄姆学思考，向巴菲特学投资》","desc":"这本书是《巴菲特致股东的信》作者对巴菲特理念的深入解读，也无疑是价值投资的经典著作。由格雷厄姆创立的价值投资理念，经过几十年的时间，由沃伦·巴菲特发扬大，如今成为基本面分析的主流指导思想。本书作者劳伦斯·A.克尼齐姆是一位经验丰富的财会、金融领域的教授学者，对基本面的分析 and 巴菲特的实战操作都有深入研究。他在自己对价值投资与实践结合的基础上，撰写了这本在全世界投资人心中占有不朽地位的著作。本书能让你了解和真正认识价值投资理念，提升你的投资实战技巧，避免在未来的投资中走太多的弯路。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":121,"name":"《巴菲特的投资组合》","desc":"罗伯特·哈格斯特朗，莱格·梅森集中资产公司副总裁兼总经理，他在这本书中巧妙地解释了众人瞩目的“股票之神”巴菲特是如何通过运用投资组合，而在股市中出奇制胜的。巴菲特集中投资的核心概念主要包括这几个方面：如何找出这些高于平均收益的股票？究竟多少算做“少数几种”？“集中”是什么意思？到底该持股多久，以及为什么要这样做。作者用浅显易懂的语言说明了不同投资背景的人该如何使用集中投资的策略，为个体投资者提供了成功指南。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":122,"name":"《聪明的投资者》","desc":"《聪明的投资者》（第4版）在保留格雷厄姆1973年原著的基础上，由贾森·兹威格在近40年特别是世纪之交全球股市大动荡的现实之后，进一步检验和佐证了价值投资理论。这本书主要面向个人投资者，旨在对普通人在投资策略的选择和执行方面提供一些帮助和指导。首先，该书明确了“投资”与“投机”的区别，指出聪明的投资者当如何确定预期收益；其次，以介绍防御型投资者与积极型投资者的投资组合为策略，阐释了投资者如何应对市场波动；随后，本书还对基金投资、投资者与投资顾问的关系、普通投资者证券分析的一般方法、防御型投资者与积极型投资者的证券选择等问题进行了详细说明；最后，作者通过分析几组具体案例，论述了股息政策和作为投资中心思想的“安全性”问题。这不是一本教人“如何成为百万富翁”的书，但主要目标是讲述规范的投资原理和投资态度，以防投资者陷入一些经常性的错误中。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":123,"name":"《拯救华尔街》","desc":"1994年，华尔街，一家名为长期资本管理公司的对冲基金成立了。这家基金是天才的“梦之队”：掌门人是被誉为能“点石成金”的华尔街“债券套利之父”的约翰·麦利威瑟；合伙人包括以期权定价模型而荣膺1997年诺贝尔经济学奖的罗伯特·默顿和马尔隆·斯科尔斯以及前美国财政部长兼美联储副主席戴维·马林斯等。在成立之初，这家公司就毫不费力地说服80名创始投资者每人至少拿出1 000万美元；美林证券在当时也购买了其一大笔股份，用来出售给自己的大客户；瑞士联合银行几乎在一夜之间，就把长期资本管理公司定位为其最大的投资对象。然而，在1998年3~9月的短短6个月内，该基金却整整亏掉50亿美元，最后濒临破产。美联储不得不出面召集14家大银行组成财团对其救助。《拯救华尔街》揭示投资市场上的成功以及隐藏在其中的危机。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":124,"name":"《诚信的背后》","desc":"《诚信的背后》是弗兰克·帕特诺伊以自身经历写成的一部职场回忆录，揭露了以摩根士丹利为代表的投资银行，如何在金融衍生品贸易上进行所谓的“大胆创新”，就算损害客户利益也在所不惜，已沦为巨型赚钱机器的事实。这也是第一本关于金融衍生品的国际畅销书。1993年，年轻的弗兰克·帕特诺伊从耶鲁大学法学院毕业，进入了第一波士顿，次年转投著名投资银行摩根士丹利，成了世界上最能赚钱的一群人的一员。1995年，他离开摩根士丹利，以实实在在的亲身经历写成《诚信的背后》，揭开了华尔街金融创新与圈钱游戏的真相。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":125,"name":"《圣诞欢歌》","desc":"主人公斯克鲁济是一位商人，一生只知道攒钱，毫无人性。他克扣员工的工资，拒绝外甥的问候和祝福，不施舍分文给穷人。在平安夜，三个精灵带领他去领略了过去、现在和未来的一些生活情境，让斯克鲁济从自制的陷阱 and 枷锁中解脱出来，领悟到圣诞节的意义和生活的意义。他在圣诞颂歌奏响时开始了自己新的人生。这本书让我们意识到，圣诞节不是一道吃鹅还是吃火鸡的客观题，而是一道反省人与人之间——既然都是神的创造——应当如何互相关爱的主观题。《圣诞颂歌》中的人物和情节在西方家喻户晓，一百多年来积聚的人气使其成为狄更斯小说中最深入人心的一部。社会学家相信，这部作品深刻地改变了现代圣诞节在西方世界的地位和价值，狄更斯本人因此被称为“发明圣诞节”的人。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":126,"name":"《人生的枷锁》","desc":"小说《人生的枷锁》中，主人公菲利普·凯里自幼父母双亡，不幸又先天残疾，他在冷漠而陌生的环境中度过了童年，性格孤僻又敏感。在寄宿学校度过的岁月让他饱受了不合理的学校制度的摧残，而当他走入社会后，又承受了爱情苦痛的折磨。在坎坷的人生道路上，他每跨一步，都要付出艰辛的挣扎，但思想和个性都独立不羁的凯里，一直努力挣脱宗教和小市民意识这两条禁锢自己精神的桎梏，力图在混沌纷扰的生活旋涡中，寻求人生的真谛。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":127,"name":"《筚路蓝缕的先行者》","desc":"《筚路蓝缕的先行者》（Men to Match My Mountains）是一部极为优秀的文学作品。这本书描绘了那些19世纪40年代开拓美国西部和加利福尼亚州的勇士的故事。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":128,"name":"《富兰克林自传》","desc":"富兰克林是一名政治家，也是杰出的科学家、外交家、出版家、作家和社会事业家，他像是“从天上偷窃火种的第二个普罗米修斯”，是美国的国父、美国独立运动领袖、民主精神的缔造者，及《独立宣言》的起草人。他已成为举世公认的现代文明之父、美国人的象征。在《富兰克林自传》，他写下了关于人生奋斗与成功的真知实用，以及诸种善与美的道德真谛，被公认为是改变了无数人命运的美国精神读本。整部自传在通俗易懂的叙述中不时会有睿智和哲理的火花，开创了美国传记文学的优良传统，使自传成为一种新的文学体裁。世界各地的青年人都希望学习富兰克林成功的秘诀，他们把这部书当成“人生指导”读物。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":129,"name":"《我生活的种种模式》","desc":"这本书是1978年诺贝尔经济学奖得主赫尔伯特·A.西蒙的自传.西蒙是20世纪文理兼通的一位奇才，他从研究社会科学起步，在政治科学、经济学、心理学、管理科学、计算机科学和科学哲学等多个领域取得建树。从20世纪50年代开始，他把关于组织行为决策管理方面的理论应用于经济学，还开创了人工智能、认知科学和信息处理心理学等新学科，开辟了探索人类思维和智能的新天地。在这本自传中，西蒙用一个跨学科大学问家的眼光扫描了20世纪下半叶众多学科领域的发展，以及世界政治、经济局势的变化。这本书将告诉读者，现代科技与社会科学相结合后会对人类社会产生多么深远的影响。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":130,"name":"《洛克菲勒传》","desc":"洛克菲勒是有史以来第一位亿万富翁、美国最著名的企业王朝的创建人。洛克菲勒的父亲是犯重婚罪、行为放荡的假药贩子，母亲是循规蹈矩的清教徒。洛克菲勒出生在乡间，通过创建美国最有实力、最令人生畏的垄断性企业标准石油公司而发迹，成为世界首富。这家被文人称作“章鱼”的托拉斯企业所提炼和销售的石油，几乎占当时美国同类产品总产量的90％。洛克菲勒的故事反映了美国历史上的一个转折期，它记录了南北战争之后小型企业发展成巨型公司的剧烈变化过程。这一变化不可逆转地改变了美国。本书用极其客观和优美的笔法，第一次向我们详尽、公允、深入地展现了这位实业巨子的全貌。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":131,"name":"《别闹了，费曼先生！》","desc":"理查德·费曼先生是诺贝尔物理学奖得主，他近代理论物理方面最有造诣的科学家，却又是一个幽默机智、几近顽童的人。这本书便讲述了他生活中的种种乐趣。他是加州理工学院物理系的教授，20世纪30年代在普林斯顿大学毕业后，被征召加入制造原子弹的曼哈顿计划。但他生性好奇，且颇为机智，在森严的安保系统监控下，却以破解安全锁为乐，取得机密资料后，留下便签告诫政府要小心。他爱坐在酒吧做科学研究，也曾在酒吧被取缔后亲自到法庭上辩护。他几乎不参与加州理工学院内各项行政工作，为了自由，他连续五年辞去美国国家科学院院士的荣誉位置，因为选举其他院士的责任颇困扰他。而他也可能是历史上唯一被按摩院请去画裸体画、在酒吧厕所内与醉鬼大打出手的科学家。他曾经跟爱因斯坦和波耳等大师讨论物理问题，也曾在赌城中与职业赌徒研究。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":132,"name":"《天路历程》","desc":"《天路历程》一书，借用了寓言和梦境的形式，叙述者在梦中看到一个叫作“基督徒”的人正在读一本书，知道了自己居住的城市将遭天火焚毁，惊恐不已。这时“传道者”指点他必须逃离自己的故乡，前往天国才可免于灾祸。基督徒背负着世界的重担，从此踏上了艰难而勇敢的历程，为自己、也为他人寻找救赎。本书分上、下两卷，最早于1684年出版，写的是基督徒的妻子“女基督徒”和孩子们在一个叫作“无畏”的人的指引下，前往天堂的朝朝圣过程。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":133,"name":"《谈判力》","desc":"在日常生活中，每个人都不可避免会成为一个谈判者。虽然每天要与谈判伴，但并不是每个人都能谈出好的结果。在常见的谈判策略中，人们使用的大多属于温和或强硬的方式。温和的方式总是尽量避免摩擦和冲突，为达成共识，往往很快让步；而强硬的方式则以战胜对方为目标，坚守立场，但常会两败俱伤。在这本书里，作者基于“哈佛大学谈判项目”提出了第三种谈判方式，即“原则谈判方式”。这种方式根据事情本身的是非曲直寻求解决方案，强调把人和事分开，着眼于利益而非立场，当双方利益发生冲突时，让谈判结果基于某些公平的标准，而不是以某一方意志为转移。尽管谈判的形式与内容千差万别，但原则谈判方式在各种谈判中都完全适用。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":134,"name":"《影响力》","desc":"政客运用影响力来赢得选举，商家运用影响力来兜售商品，推销员运用影响力诱惑你乖乖地把钱掏出来。即使朋友和家人，在不知不觉之间也会把影响力用到你的身上。但到底是为什么，同一个要求换一种表达方式，人们的反应就会从消极抵抗变成积极合作呢？心理学家罗伯特·西奥迪尼博士在这本书中为我们解释了说服的奥秘。隐藏在影响力背后的有八大心理秘籍。那些劝说高手，总是熟练地运用它们，让我们就范。这八大秘籍是：对比；互惠；相互退让；承诺和一致；社会认同；喜好；权威；短缺。这些就是影响力的构成要素，此书内容的核心。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":135,"name":"《赢》","desc":"《赢：韦尔奇一生的管理智慧》是韦尔奇结合亲身管理实践和大量鲜活案例，撰写的关于管理理念和方式、方法的著作。他从企业中泛滥而空洞的“使命”说起，谈到每家公司都会面临的日常危机管理，再到预算管理、员工招聘等诸多日常工作，韦尔奇逐一提出了自己独特而富有智慧的解决方案，并与广大读者分享了他作为成功管理者的思维方式。无论你是财务人员，还是生产线上的技术工人，或者是部门管理者、最基层的普通员工，《赢：韦尔奇一生的管理智慧》都将有利于你更好地了解你所在的工作环境，理解陌生部门的工作，甚至理解公司高层的指令和意图，进而帮助你与同事一道改善工作流程，提高工作效率；同时也完善自己的职业规划，更从容地面对未来的挑战。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":136,"name":"《要快，但别赶！》","desc":"1968年，安迪·希尔是洛杉矶市大学高级中学的出色后卫。他平均每场比赛能够得到27分，许多篮球强校向他伸出了橄榄枝。他选择了加州大学洛杉矶分校，在大一的队伍中打出了极佳的表现。他平均每场比赛能拿到19分 and 8个助攻，和亨利·毕比一起被评为球队最有价值球员。然而，安迪在加州大学洛杉矶分校的灰姑娘故事很快就结束了。该校校队刚刚获得七年内的第六个全国冠军，希尔很快就发现他自己达不到伍登教练对首发球员的要求。和其他在大学校队期间坐板凳的替补队员一样，在伍登教练手下，希尔也深刻地体会到体育运动的非平等主义本质。在他这本令人愉快的《要快，但别赶！》中，希尔叙述了那段痛苦经历、他和伍登最后的和解，以及他从这段经历中学到的宝贵经验。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":137,"name":"《只有偏执狂才能生存》","desc":"本书是英特尔公司的前CEO安迪·格鲁夫，以在Intel公司多年的管理经验和在斯坦福大学商学院研究生院讲授企业战略管理课程为基础，撰写的英特尔公司发展壮大的回忆录。他在书中写道，你的企业迟早会走到一个战略转折点，企业的根基瞬间发生剧变，技术、规则、竞争环境、行业形态等等，一切的一切都瞬间改变了。如果放任自流，那么战略转折点的破坏力足以摧毁一家好的企业。但从另一方面说，战略转折点并不总是通向灾难，有敏锐眼光的管理者可以通过这个时机使企业跃升到新的高度。在担任英特尔首席执行官的11年中，安迪·格鲁夫多次被推到战略转折点的边缘。但他对转折点的思考，却帮助英特尔在残酷的竞争中生存并发展下去。在格鲁夫的领导下，英特尔成为世界上最大的电脑芯片公司，并在美国《财富》杂志500家最赚钱的公司中排名第7位。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":138,"name":"《论老年论友谊论责任》","desc":"西塞罗在《论老年 论友谊 论责任》中，从积极参与社会政治生活的市民角度出发，谈论如何看待老年的问题。与以往人们认为老年生活十分悲惨的看法不同，西塞罗大力赞美老年生活。诚然，退休、体能衰弱、无法享受生理上的快乐，及死亡迫近会给老年人生活带来不一样的体验，但事实上，老人无所谓退休，可以活到老学到老；体能衰弱并不表示他们对国家毫无贡献。其次，西塞罗强调老年人要顺应自然规律，适度地运动，保持活力。再者，生理欲求的下降，反而使得老年人更能专注于智性与德性的成长。而最后，死亡是自然之事，人终将一死，但要能平静以对，必须对死亡有毕生的思考。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false},
+                {"id":139,"name":"《论语》","desc":"《论语》是一部语录体思想散文集。孔子思想以立身为出发点，而人能立身于世的首要条件就是具有“君子”人格。君子具备仁爱之心，自重自律；表里如一，言行一致；积极进取，德才兼备；孜孜于学，注重实践；安贫乐道，谨守正义等等；始终坚守人之间的相处之道，遵从不同的伦理关系，构建着和谐友爱的人际关系和社会环境。","cover":"https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=150&auto=format&fit=crop&q=60","isRead":false}
+            ],
+            movie: [
+                { name: "星际穿越", desc: "克里斯托弗·诺兰导演。硬核科幻天花板，关于爱、引力、黑洞与五维空间的终极执念。", cover: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=150&auto=format&fit=crop&q=60", isRead: false },
+                { name: "肖申克的救赎", desc: "影史传奇。完美的体制化反思，‘有一种鸟是关不住的，它的每一片羽毛都闪耀着自由的光辉。’", cover: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=150&auto=format&fit=crop&q=60", isRead: true },
+                { name: "千与千寻", desc: "宫崎骏巅峰动画。关于成长、贪婪与初心的奇幻冒险，充满隐喻与温情。", cover: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=150&auto=format&fit=crop&q=60", isRead: false }
+            ]
+        };
+
+        const STORAGE_KEY = 'lucky_watchlist_v1';
+        const READ_COLLAPSE_KEY = 'lucky_watchlist_read_collapse_v1';
+        const MOVIE_SEED_KEY = 'lucky_watchlist_movie_seed_20260629_v1';
+        const BOOK_DESC_SEED_KEY = 'lucky_watchlist_book_desc_20260629_v1';
+        const BOOK_TAG_SEED_KEY = 'lucky_watchlist_book_tags_20260629_v1';
+        const LAST_BACKUP_KEY = 'lucky_watchlist_last_backup_v1';
+        const TAG_OPTIONS = ['投资', '心理学', '成长', '商业', '管理', '营销', '哲学', '科学', '历史', '传记', '纪录片', '科幻', '动画', '文学', '经济', '艺术', '健康'];
+        const REQUIRED_MOVIES = [
+            { name: '至爱梵高·星空之谜', desc: '剧情 / 励志。梵高主题艺术电影。', tags: ['艺术'] },
+            { name: '梵高：画语人生', desc: '剧情 / 励志。梵高主题传记电影。', tags: ['艺术'] },
+            { name: '梵高（1991）', desc: '剧情 / 励志。梵高主题传记电影。', tags: ['艺术'] },
+            { name: '绿皮书', desc: '剧情 / 励志。关于尊严、友谊与偏见。', tags: ['成长'] },
+            { name: '心灵捕手', desc: '剧情 / 励志。天赋、创伤与自我和解。', tags: ['心理学', '成长'] },
+            { name: '龙纹身的女孩', desc: '剧情 / 悬疑。冷峻犯罪故事。', tags: ['文学'] },
+            { name: '斯隆女士', desc: '剧情 / 励志。强势女性与公共议题博弈。', tags: ['商业'] },
+            { name: '成为简·奥斯汀', desc: '剧情 / 励志。文学与人生选择。', tags: ['文学'] },
+            { name: '赎罪', desc: '剧情 / 文学改编。记忆、误解与代价。', tags: ['文学'] },
+            { name: '人生大事', desc: '剧情 / 励志。关于告别、亲情与重新生活。', tags: ['成长'] },
+            { name: '天才少女', desc: '剧情 / 励志。天赋教育与家庭选择。', tags: ['成长'] },
+            { name: '垫底辣妹', desc: '剧情 / 励志。努力改变人生轨迹。', tags: ['成长'] },
+            { name: '风雨哈佛路', desc: '剧情 / 励志。逆境成长故事。', tags: ['成长'] },
+            { name: '寻梦环游记', desc: '剧情 / 动画。家庭、记忆与梦想。', tags: ['动画', '成长'] },
+            { name: '泰坦尼克号', desc: '剧情 / 爱情。影史经典。', tags: ['成长'] },
+            { name: '疯狂动物城', desc: '剧情 / 动画。偏见、勇气与城市寓言。', tags: ['动画'] },
+            { name: '这个杀手不太冷', desc: '剧情 / 犯罪。孤独与守护。', tags: ['成长'] },
+            { name: '天才枪手', desc: '剧情 / 悬疑。教育竞争与选择。', tags: ['成长'] },
+            { name: '何以为家', desc: '剧情 / 励志。现实主义家庭与生存困境。', tags: ['成长'] },
+            { name: '熔炉', desc: '剧情 / 社会议题。沉重而重要。', tags: ['成长'] },
+            { name: '律政俏佳人', desc: '剧情 / 励志。自信、成长与反偏见。', tags: ['成长'] },
+            { name: '美丽心灵', desc: '剧情 / 励志。数学天才与精神世界。', tags: ['心理学', '成长'] },
+            { name: '阿甘正传', desc: '剧情 / 励志。人生长跑与纯粹信念。', tags: ['成长'] },
+            { name: '黑客帝国', desc: '科幻。现实、自由意志与技术寓言。', tags: ['科幻', '哲学'] },
+            { name: 'X战警', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: 'X战警2', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: 'X战警3：背水一战', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: 'X战警：第一战', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: 'X战警：逆转未来', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: 'X战警：天启', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: 'X战警：黑凤凰', desc: 'X战警系列。', tags: ['科幻'] },
+            { name: '金刚狼', desc: '金刚狼系列。', tags: ['科幻'] },
+            { name: '金刚狼2', desc: '金刚狼系列。', tags: ['科幻'] },
+            { name: '金刚狼3：殊死一战', desc: '金刚狼系列。', tags: ['科幻'] },
+            { name: '碟中谍', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍2', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍3', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍4：幽灵协议', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍5：神秘国度', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍6：全面瓦解', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍7：致命清算', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '碟中谍8：最终清算', desc: '碟中谍系列。', tags: ['商业'] },
+            { name: '中国梵高', desc: '纪录片。艺术、复制与真实生活。', tags: ['纪录片', '艺术'] },
+            { name: '短路的大脑', desc: '纪录片。大脑与认知。', tags: ['纪录片', '心理学'] },
+            { name: '超越大脑极限', desc: '纪录片。探索大脑潜能。', tags: ['纪录片', '心理学'] },
+            { name: '富哥哥，穷弟弟', desc: '纪录片。财富与人生选择。', tags: ['纪录片', '经济'] },
+            { name: 'Get Smart With Money', desc: '纪录片。金钱观与个人财务。', tags: ['纪录片', '投资', '经济'] },
+            { name: '资本的故事', desc: '纪录片。资本与商业发展。', tags: ['纪录片', '商业', '经济'] },
+            { name: '不一样的大脑', desc: '纪录片。神经多样性与认知差异。', tags: ['纪录片', '心理学'] },
+            { name: '习惯的奴隶', desc: '纪录片。习惯如何塑造生活。', tags: ['纪录片', '心理学'] },
+            { name: '深入大脑', desc: '纪录片。大脑科学。', tags: ['纪录片', '心理学'] },
+            { name: '瘦身十律', desc: '纪录片。体重管理与健康。', tags: ['纪录片', '健康'] },
+            { name: '健康饮食的真相', desc: '纪录片。饮食、营养与健康。', tags: ['纪录片', '健康'] },
+            { name: '睡眠科学', desc: '纪录片。睡眠与身心健康。', tags: ['纪录片', '健康'] },
+            { name: '我们为什么肥胖', desc: '纪录片。肥胖、代谢与生活方式。', tags: ['纪录片', '健康'] },
+            { name: '茹素的力量', desc: '纪录片。素食与健康。', tags: ['纪录片', '健康'] },
+            { name: '你吃什么很重要', desc: '纪录片。饮食选择与健康。', tags: ['纪录片', '健康'] },
+            { name: '如何改善大脑', desc: '纪录片。改善大脑状态的方法。', tags: ['纪录片', '心理学', '健康'] },
+            { name: '健身的真相', desc: '纪录片。运动与健康。', tags: ['纪录片', '健康'] }
+        ];
+
+        let currentData = loadStoredData();
+        let activeType = 'book'; 
+        let searchQuery = ''; // 全局保存当前搜索框关键词
+        let sortableInstance = null; // 保存拖拽排序实例
+        let activeDetailsIndex = -1;
+        let readCollapseState = loadReadCollapseState();
+
+        // 大转盘控制状态
+        let spinningActive = false;
+        let currentRotation = 0;
+        let finalWinningIndex = -1;
+        let deferredInstallPrompt = null;
+        let toastTimer = null;
+
+        // 色块美学配置组
+        const colorPalette = [
+            '#e0e7ff', '#dbeafe', '#ffedd5', '#fee2e2', '#ecfdf5', '#fef9c3', '#f3e8ff', '#fae8ff'
+        ];
+
+        window.onload = function() {
+            normalizeAllReadItemsToBottom();
+            renderTagOptions();
+            updateAddModalLabels();
+            renderList();
+            drawWheel();
+            updateStatsBar();
+            updateBackupReminder();
+            registerServiceWorker();
+        }
+
+        window.addEventListener('beforeinstallprompt', event => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            const button = document.getElementById('install-app-button');
+            if (button) {
+                button.classList.remove('hidden');
+                button.classList.add('flex');
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            const button = document.getElementById('install-app-button');
+            if (button) {
+                button.classList.add('hidden');
+                button.classList.remove('flex');
+            }
+            showToast('已添加到桌面');
+        });
+
+        function loadStoredData() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
+            } catch (err) {
+                return structuredClone(defaultData);
+            }
+        }
+
+        function loadReadCollapseState() {
+            try {
+                return JSON.parse(localStorage.getItem(READ_COLLAPSE_KEY)) || { book: true, movie: true };
+            } catch (err) {
+                return { book: true, movie: true };
+            }
+        }
+
+        function normalizeName(name) {
+            return (name || '').replace(/[《》\s]/g, '').toLowerCase();
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeItem(item, type) {
+            item.name = item.name || '未命名';
+            item.desc = item.desc || '';
+            item.cover = item.cover || getDefaultCover(type);
+            item.isRead = !!item.isRead;
+            item.isFavorite = !!item.isFavorite;
+            item.progress = item.progress || '';
+            item.author = item.author || '';
+            item.director = item.director || '';
+            item.tags = Array.isArray(item.tags) ? item.tags : [];
+            return item;
+        }
+
+        function getDefaultCover(type = activeType) {
+            return type === 'book'
+                ? 'https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?w=150&auto=format&fit=crop&q=60'
+                : 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=150&auto=format&fit=crop&q=60';
+        }
+
+        function createItem(name, desc = '', type = activeType, extra = {}) {
+            return normalizeItem({
+                name,
+                desc,
+                cover: getDefaultCover(type),
+                isRead: false,
+                ...extra
+            }, type);
+        }
+
+        function addRequiredMoviesOnce() {
+            if (localStorage.getItem(MOVIE_SEED_KEY)) return;
+            currentData.movie = currentData.movie || [];
+            const existing = new Set(currentData.movie.map(item => normalizeName(item.name)));
+            REQUIRED_MOVIES.forEach(movie => {
+                if (!existing.has(normalizeName(movie.name))) {
+                    currentData.movie.push(createItem(movie.name, movie.desc, 'movie', { tags: movie.tags || [] }));
+                    existing.add(normalizeName(movie.name));
+                }
+            });
+            localStorage.setItem(MOVIE_SEED_KEY, '1');
+        }
+
+        // 仅同步新版完整简介，保留用户已有的排序、状态、收藏、标签和进度。
+        function syncBookDescriptionsOnce() {
+            if (localStorage.getItem(BOOK_DESC_SEED_KEY)) return;
+            const seedsById = new Map(defaultData.book.map(item => [item.id, item]));
+            const seedsByName = new Map();
+            defaultData.book.forEach(item => {
+                const key = normalizeName(item.name);
+                if (!seedsByName.has(key)) seedsByName.set(key, []);
+                seedsByName.get(key).push(item);
+            });
+
+            (currentData.book || []).forEach(item => {
+                let seed = seedsById.get(item.id);
+                if (!seed) {
+                    const matches = seedsByName.get(normalizeName(item.name)) || [];
+                    seed = matches.shift();
+                }
+                if (seed) item.desc = seed.desc;
+            });
+            localStorage.setItem(BOOK_DESC_SEED_KEY, '1');
+        }
+
+        function inferBookTags(item) {
+            const id = Number(item.id);
+            const tags = [];
+            const add = tag => { if (!tags.includes(tag)) tags.push(tag); };
+            const isOneOf = (...ids) => ids.includes(id);
+
+            if (id >= 1 && id <= 13) add('经济');
+            if (id >= 14 && id <= 100) add('商业');
+            if (id >= 101 && id <= 110) add('科学');
+            if (id >= 112 && id <= 118) add('经济');
+            if (id >= 119 && id <= 124) add('投资');
+            if (isOneOf(125, 126, 132)) add('文学');
+            if (id >= 127 && id <= 130) add('传记');
+            if (id >= 135 && id <= 137) add('管理');
+            if (isOneOf(138, 139)) add('哲学');
+
+            if ((id >= 14 && id <= 38) || (id >= 91 && id <= 100) || id === 136) add('成长');
+            if (isOneOf(16, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 119, 120, 121, 122, 123, 124)) add('投资');
+            if ((id >= 17 && id <= 30) || (id >= 71 && id <= 77) || (id >= 96 && id <= 99)) add('管理');
+            if (id >= 39 && id <= 70) add('营销');
+            if (isOneOf(40, 51, 52, 54, 55, 56, 57, 67, 68, 92, 93, 94, 95, 133, 134)) add('心理学');
+            if (isOneOf(6, 7, 8, 9, 10, 14, 31, 32, 108, 109, 110, 111, 112, 114, 115, 116, 117, 118, 127, 128, 129, 130)) add('历史');
+            if (isOneOf(18, 19, 20, 38, 39, 128, 129, 130, 131, 136)) add('传记');
+            if (isOneOf(91, 101, 102, 103, 108, 109, 110, 113, 114, 132, 138, 139)) add('哲学');
+            if (isOneOf(41, 49, 56, 57, 100)) add('艺术');
+            if (id === 111) add('历史');
+            if (id === 131) add('科学');
+            if (id === 133) add('商业');
+            if (id === 134) add('心理学');
+
+            return tags;
+        }
+
+        // 为内置书单补充分类标签；已有标签只合并、不覆盖。
+        function syncBookTagsOnce() {
+            if (localStorage.getItem(BOOK_TAG_SEED_KEY)) return;
+            (currentData.book || []).forEach(item => {
+                const inferred = inferBookTags(item);
+                item.tags = [...new Set([...(item.tags || []), ...inferred])];
+            });
+            localStorage.setItem(BOOK_TAG_SEED_KEY, '1');
+        }
+
+        // ================= 获取过滤后的数据源（核心搜索支持） =================
+        function getFilteredData() {
+            const rawList = currentData[activeType] || [];
+            if (!searchQuery) return rawList;
+
+            const query = searchQuery.toLowerCase();
+            return rawList.filter(item => getSearchableText(item).includes(query));
+        }
+
+        function getSearchableText(item) {
+            return [
+                item.name,
+                item.desc,
+                item.author,
+                item.director,
+                ...(item.tags || [])
+            ].join(' ').toLowerCase();
+        }
+
+        function getWheelData() {
+            return getFilteredData().filter(item => !item.isRead);
+        }
+
+        function moveReadItemsToBottom(type = activeType) {
+            const list = (currentData[type] || []).map(item => normalizeItem(item, type));
+            currentData[type] = [
+                ...list.filter(item => !item.isRead && item.isFavorite),
+                ...list.filter(item => !item.isRead && !item.isFavorite),
+                ...list.filter(item => item.isRead)
+            ];
+        }
+
+        function normalizeAllReadItemsToBottom() {
+            currentData.book = currentData.book || [];
+            currentData.movie = currentData.movie || [];
+            syncBookDescriptionsOnce();
+            syncBookTagsOnce();
+            Object.keys(currentData).forEach(type => {
+                currentData[type].forEach(item => normalizeItem(item, type));
+            });
+            addRequiredMoviesOnce();
+            Object.keys(currentData).forEach(type => moveReadItemsToBottom(type));
+            saveData();
+        }
+
+        // 统一分类切换
+        function switchType(type) {
+            if(spinningActive || activeType === type) return;
+            activeType = type;
+            
+            // 样式连动变换
+            const isBook = type === 'book';
+            document.getElementById('tab-book').className = isBook ? "flex-1 text-center py-2 rounded-lg text-sm font-medium transition-all duration-200 text-white bg-indigo-500 shadow-sm" : "flex-1 text-center py-2 rounded-lg text-sm font-medium transition-all duration-200 text-indigo-200 hover:text-white";
+            document.getElementById('tab-movie').className = !isBook ? "flex-1 text-center py-2 rounded-lg text-sm font-medium transition-all duration-200 text-white bg-indigo-500 shadow-sm" : "flex-1 text-center py-2 rounded-lg text-sm font-medium transition-all duration-200 text-indigo-200 hover:text-white";
+            updateAddModalLabels();
+            
+            // 切换分类时，重置搜索词（或者保留，这里采用重置策略让交互更干净）
+            clearSearch();
+        }
+
+        function setSortableDisabled(disabled) {
+            if (!sortableInstance) return;
+            if (typeof sortableInstance.option === 'function') {
+                sortableInstance.option("disabled", disabled);
+            }
+        }
+
+        // ================= 搜索相关事件处理 =================
+        function handleSearch() {
+            const input = document.getElementById('search-input');
+            const clearBtn = document.getElementById('search-clear');
+            searchQuery = input.value.trim();
+
+            if (searchQuery) {
+                clearBtn.classList.remove('hidden');
+                // 搜索时禁用拖拽排序，防止列表索引混乱
+                setSortableDisabled(true);
+                document.getElementById('drag-tip').innerText = "⚠️ 搜索状态下已禁用拖拽";
+                document.getElementById('drag-tip').className = "text-xs text-rose-400";
+            } else {
+                clearBtn.classList.add('hidden');
+                setSortableDisabled(false);
+                document.getElementById('drag-tip').innerText = "🕒 长按列表项可拖拽排序";
+                document.getElementById('drag-tip').className = "text-xs text-gray-400";
+            }
+
+            renderList();
+            drawWheel();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            searchQuery = '';
+            document.getElementById('search-clear').classList.add('hidden');
+            setSortableDisabled(false);
+            document.getElementById('drag-tip').innerText = "🕒 长按列表项可拖拽排序";
+            document.getElementById('drag-tip').className = "text-xs text-gray-400";
+            
+            renderList();
+            drawWheel();
+        }
+
+        // ================= 列表渲染控制 =================
+        function renderList() {
+            const container = document.getElementById('watchlist-container');
+            moveReadItemsToBottom();
+            updateStatsBar();
+            const filtered = getFilteredData();
+            const unreadItems = filtered.filter(item => !item.isRead);
+            const readItems = filtered.filter(item => item.isRead);
+            const isReadCollapsed = readCollapseState[activeType] !== false;
+            
+            document.getElementById('list-count').innerText = filtered.length;
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-gray-400 border-2 border-dashed border-gray-100 rounded-2xl bg-gray-50/50">
+                        <span class="text-2xl mb-2">🔍</span>
+                        <p class="text-xs">${searchQuery ? '没有找到匹配的看单项' : '暂无看单项目，点击右上角添加吧！'}</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-semibold text-gray-400 mb-2">
+                    <span>未读</span><span>${unreadItems.length}</span>
+                </div>
+                <div id="unread-list" class="space-y-2.5"></div>
+                <button onclick="toggleReadCollapse()" class="w-full flex items-center justify-between text-xs font-semibold text-gray-400 border-t border-gray-100 mt-4 pt-3 pb-1">
+                    <span>已读（${readItems.length}）</span><span>${isReadCollapsed ? '展开' : '收起'}</span>
+                </button>
+                <div id="read-list" class="${isReadCollapsed ? 'hidden' : 'space-y-2.5'}"></div>
+            `;
+
+            const unreadList = document.getElementById('unread-list');
+            const readList = document.getElementById('read-list');
+            unreadItems.forEach(item => unreadList.appendChild(createListItem(item, filtered)));
+            if (!isReadCollapsed) {
+                readItems.forEach(item => readList.appendChild(createListItem(item, filtered)));
+            }
+
+            initSortable();
+        }
+
+        function createListItem(item, filtered) {
+            const realIndex = currentData[activeType].indexOf(item);
+            const number = filtered.indexOf(item) + 1;
+            const div = document.createElement('div');
+            div.className = `flex items-center justify-between p-3 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all group ${item.isRead ? 'opacity-75' : ''}`;
+            div.setAttribute('data-id', realIndex);
+
+            const progressText = item.progress ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-500">${escapeHtml(item.progress)}</span>` : '';
+            const tagsHtml = (item.tags || []).map(tag => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-500">${escapeHtml(tag)}</span>`).join('');
+            const readBadge = item.isRead ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green-50 text-green-600 border border-green-100">已读</span>' : '';
+            const metaHtml = [progressText, readBadge, tagsHtml].filter(Boolean).join('');
+
+            div.innerHTML = `
+                <div class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer" onclick="openDetailsModal(${realIndex})">
+                    <span class="rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold flex-shrink-0" style="width: 2rem; height: 2rem;">${number}</span>
+                    <img src="${escapeHtml(item.cover)}" alt="封" class="w-10 h-14 object-cover rounded-lg bg-gray-100 flex-shrink-0 shadow-sm" style="${item.isRead ? 'opacity:.45;' : ''}">
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-sm font-bold truncate group-hover:text-indigo-600 transition-colors ${item.isRead ? 'line-through text-gray-400' : 'text-gray-800'}">${escapeHtml(item.name)}</h4>
+                        <p class="text-xs text-gray-400 truncate mt-1">${escapeHtml(item.desc || '暂无详细介绍')}</p>
+                        <div class="flex flex-wrap gap-1 mt-1">${metaHtml}</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 ml-2">
+                    <button onclick="toggleFavorite(${realIndex})" class="p-1.5 rounded-lg hover:bg-gray-100 active:scale-90 transition-all ${item.isFavorite ? 'text-amber-500' : 'text-gray-300 hover:text-amber-500'}" title="${item.isFavorite ? '取消收藏' : '收藏'}">★</button>
+                    <button onclick="toggleReadStatus(${realIndex})" class="p-1.5 rounded-lg hover:bg-gray-100 active:scale-90 transition-all text-gray-400 hover:text-indigo-600" title="${item.isRead ? '标为未看' : '标为已看'}">
+                        ${item.isRead ? '✅' : '⏳'}
+                    </button>
+                    <button onclick="deleteItem(${realIndex})" class="p-1.5 rounded-lg hover:bg-rose-50 text-gray-300 hover:text-rose-500 opacity-0 group-hover:opacity-100 active:scale-90 transition-all" title="删除此项">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-4v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+            `;
+            return div;
+        }
+
+        function toggleReadCollapse() {
+            readCollapseState[activeType] = readCollapseState[activeType] === false;
+            localStorage.setItem(READ_COLLAPSE_KEY, JSON.stringify(readCollapseState));
+            renderList();
+        }
+
+        // 绑定拖拽排序
+        function createNativeSortable(el, onEnd) {
+            let disabled = false;
+            let dragged = null;
+            let moved = false;
+            let holdTimer = null;
+            let touchActive = false;
+            let startX = 0;
+            let startY = 0;
+            let suppressClick = false;
+
+            const itemFromTarget = target => target && target.closest ? target.closest('[data-id]') : null;
+            const moveBeforePointer = (target, clientY) => {
+                if (!dragged || !target || target === dragged || target.parentElement !== el) return;
+                const rect = target.getBoundingClientRect();
+                el.insertBefore(dragged, clientY < rect.top + rect.height / 2 ? target : target.nextSibling);
+                moved = true;
+            };
+            const finish = () => {
+                clearTimeout(holdTimer);
+                if (dragged) dragged.classList.remove('opacity-75', 'scale-[1.01]');
+                if (moved) {
+                    suppressClick = true;
+                    onEnd();
+                }
+                dragged = null;
+                moved = false;
+                touchActive = false;
+            };
+
+            [...el.querySelectorAll('[data-id]')].forEach(item => item.setAttribute('draggable', 'true'));
+            el.addEventListener('dragstart', event => {
+                if (disabled) return event.preventDefault();
+                dragged = itemFromTarget(event.target);
+                if (!dragged) return;
+                event.dataTransfer.effectAllowed = 'move';
+                dragged.classList.add('opacity-75', 'scale-[1.01]');
+            });
+            el.addEventListener('dragover', event => {
+                if (!dragged || disabled) return;
+                event.preventDefault();
+                moveBeforePointer(itemFromTarget(event.target), event.clientY);
+            });
+            el.addEventListener('dragend', finish);
+
+            el.addEventListener('touchstart', event => {
+                if (disabled || event.touches.length !== 1) return;
+                const candidate = itemFromTarget(event.target);
+                if (!candidate || event.target.closest('button')) return;
+                startX = event.touches[0].clientX;
+                startY = event.touches[0].clientY;
+                holdTimer = setTimeout(() => {
+                    dragged = candidate;
+                    touchActive = true;
+                    dragged.classList.add('opacity-75', 'scale-[1.01]');
+                    if (navigator.vibrate) navigator.vibrate(20);
+                }, 260);
+            }, { passive: true });
+            el.addEventListener('touchmove', event => {
+                if (disabled || event.touches.length !== 1) return;
+                const touch = event.touches[0];
+                if (!touchActive) {
+                    if (Math.hypot(touch.clientX - startX, touch.clientY - startY) > 8) clearTimeout(holdTimer);
+                    return;
+                }
+                event.preventDefault();
+                const target = itemFromTarget(document.elementFromPoint(touch.clientX, touch.clientY));
+                moveBeforePointer(target, touch.clientY);
+            }, { passive: false });
+            el.addEventListener('touchend', finish, { passive: true });
+            el.addEventListener('touchcancel', finish, { passive: true });
+            el.addEventListener('click', event => {
+                if (!suppressClick) return;
+                event.preventDefault();
+                event.stopPropagation();
+                suppressClick = false;
+            }, true);
+
+            return {
+                option(name, value) {
+                    if (name === 'disabled') disabled = !!value;
+                }
+            };
+        }
+
+        function initSortable() {
+            const onEnd = function () {
+                if (searchQuery) return;
+                applyDraggedOrder();
+                moveReadItemsToBottom();
+                saveData();
+                renderList();
+                drawWheel();
+            };
+            const makeSortable = el => {
+                if (!el) return null;
+                if (typeof Sortable !== 'undefined') {
+                    return Sortable.create(el, {
+                        animation: 240,
+                        delay: 150,
+                        delayOnTouchOnly: true,
+                        ghostClass: 'bg-indigo-50',
+                        chosenClass: 'scale-[1.01]',
+                        onEnd
+                    });
+                }
+                return createNativeSortable(el, onEnd);
+            };
+
+            const instances = [
+                makeSortable(document.getElementById('unread-list')),
+                makeSortable(document.getElementById('read-list'))
+            ].filter(Boolean);
+
+            sortableInstance = {
+                lists: instances,
+                option(name, value) {
+                    this.lists.forEach(instance => instance.option(name, value));
+                }
+            };
+        }
+
+        function applyDraggedOrder() {
+            const list = currentData[activeType] || [];
+            const map = new Map(list.map((item, index) => [index, item]));
+            const readVisible = readCollapseState[activeType] === false;
+            const unreadIds = [...document.querySelectorAll('#unread-list [data-id]')].map(el => parseInt(el.getAttribute('data-id')));
+            const readIds = readVisible ? [...document.querySelectorAll('#read-list [data-id]')].map(el => parseInt(el.getAttribute('data-id'))) : [];
+            const used = new Set([...unreadIds, ...readIds]);
+            const hiddenRead = list.filter((item, index) => item.isRead && !used.has(index));
+            const hiddenUnread = list.filter((item, index) => !item.isRead && !used.has(index));
+            currentData[activeType] = [
+                ...unreadIds.map(id => map.get(id)).filter(Boolean),
+                ...hiddenUnread,
+                ...readIds.map(id => map.get(id)).filter(Boolean),
+                ...hiddenRead
+            ];
+        }
+
+        // ================= 盘面 Canvas 动态重绘机制 =================
+        function drawWheel() {
+            const canvas = document.getElementById('wheel-canvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const radius = canvas.width / 2;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 获取搜索过滤后、且未读的数据集带入转盘
+            const filteredItems = getWheelData();
+            const segmentsCount = filteredItems.length;
+
+            if(segmentsCount === 0) {
+                // 空白兜底状态盘
+                ctx.beginPath();
+                ctx.arc(radius, radius, radius - 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#f9fafb';
+                ctx.fill();
+                ctx.strokeStyle = '#e5e7eb';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = 'bold 13px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('暂无未读内容。', radius, radius);
+                return;
+            }
+
+            const arcSize = (Math.PI * 2) / segmentsCount;
+
+            for (let i = 0; i < segmentsCount; i++) {
+                const angle = i * arcSize;
+                ctx.beginPath();
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius - 2, angle, angle + arcSize);
+                
+                // 循环分配柔和美学色块
+                ctx.fillStyle = colorPalette[i % colorPalette.length];
+                ctx.fill();
+                
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // 绘制内嵌文字标签描述
+                ctx.save();
+                ctx.translate(radius, radius);
+                ctx.rotate(angle + arcSize / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                
+                ctx.fillStyle = '#374151';
+                ctx.font = '11px sans-serif';
+                
+                let text = `${i + 1}. ${filteredItems[i].name}`;
+                if(text.length > 7) text = text.substring(0,6) + '…';
+                
+                ctx.fillText(text, radius - 25, 0);
+                ctx.restore();
+            }
+        }
+
+        // ================= 旋转激发控制核心 =================
+        function startSpin() {
+            const filteredItems = getWheelData();
+            if(spinningActive) return;
+            if(filteredItems.length === 0) {
+                alert('暂无未读内容。');
+                return;
+            }
+
+            spinningActive = true;
+            const canvas = document.getElementById('wheel-canvas');
+            canvas.classList.add('wheel-transition');
+
+            // 产生 5 到 8 圈之间的随机基础跨度角度加成
+            const baseSpins = 5 + Math.floor(Math.random() * 4);
+            const totalDegrees = baseSpins * 360 + Math.floor(Math.random() * 360);
+            currentRotation += totalDegrees;
+
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            // 倒推锁定最终中奖指针落点的计算
+            const normalizedAngle = (currentRotation % 360);
+            const arcSizeDeg = 360 / filteredItems.length;
+            
+            // 指针在正上方（-90度顺时针映射修正偏移转换）
+            let winningIndex = Math.floor((360 - normalizedAngle + 270) % 360 / arcSizeDeg);
+            if (winningIndex >= filteredItems.length) winningIndex = 0;
+            
+            finalWinningIndex = winningIndex;
+
+            // 动画执行过渡结束回调
+            setTimeout(() => {
+                spinningActive = false;
+                if (finalWinningIndex !== -1) {
+                    const matchedItem = filteredItems[finalWinningIndex];
+                    const realIdx = currentData[activeType].indexOf(matchedItem);
+                    openDetailsModal(realIdx);
+                }
+            }, 4500); 
+        }
+
+        // ================= 数据原子操作基础类 =================
+        function toggleReadStatus(index) {
+            const item = currentData[activeType][index];
+            item.isRead = !item.isRead;
+            if (item.isRead) {
+                currentData[activeType].splice(index, 1);
+                currentData[activeType].push(item);
+            }
+            moveReadItemsToBottom();
+            saveData();
+            renderList();
+            drawWheel();
+            updateStatsBar();
+        }
+
+        function toggleFavorite(index) {
+            currentData[activeType][index].isFavorite = !currentData[activeType][index].isFavorite;
+            moveReadItemsToBottom();
+            saveData();
+            renderList();
+            drawWheel();
+        }
+
+        function deleteItem(index) {
+            if(confirm("确定要移除该项看单项目吗？")) {
+                currentData[activeType].splice(index, 1);
+                saveData();
+                renderList();
+                drawWheel();
+                updateStatsBar();
+            }
+        }
+
+        // 交互细节弹窗控制
+        function openAddModal() {
+            updateAddModalLabels();
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function updateAddModalLabels() {
+            const addLabel = document.getElementById('add-progress-label');
+            const modalLabel = document.getElementById('modal-progress-label');
+            if (addLabel) addLabel.innerText = activeType === 'book' ? '阅读进度（选填）' : '观看进度（选填）';
+            if (modalLabel) modalLabel.innerText = activeType === 'book' ? '阅读进度' : '观看进度';
+        }
+
+        function renderTagOptions() {
+            const wrap = document.getElementById('add-tags');
+            if (!wrap) return;
+            wrap.innerHTML = TAG_OPTIONS.map(tag => `
+                <label class="px-2 py-1 rounded-full text-xs bg-gray-50 text-gray-500 border border-gray-200 cursor-pointer hover:bg-indigo-50 hover:text-indigo-600">
+                    <input type="checkbox" value="${tag}" class="tag-check" style="display:none"> ${tag}
+                </label>
+            `).join('');
+            wrap.querySelectorAll('label').forEach(label => {
+                label.addEventListener('click', () => {
+                    setTimeout(() => {
+                        const checked = label.querySelector('input').checked;
+                        label.className = checked
+                            ? 'px-2 py-1 rounded-full text-xs bg-indigo-100 text-indigo-600 border border-indigo-200 cursor-pointer'
+                            : 'px-2 py-1 rounded-full text-xs bg-gray-50 text-gray-500 border border-gray-200 cursor-pointer hover:bg-indigo-50 hover:text-indigo-600';
+                    });
+                });
+            });
+        }
+
+        function getSelectedTags() {
+            return [...document.querySelectorAll('#add-tags .tag-check:checked')].map(input => input.value);
+        }
+
+        function clearSelectedTags() {
+            document.querySelectorAll('#add-tags .tag-check').forEach(input => {
+                input.checked = false;
+                input.parentElement.className = 'px-2 py-1 rounded-full text-xs bg-gray-50 text-gray-500 border border-gray-200 cursor-pointer hover:bg-indigo-50 hover:text-indigo-600';
+            });
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('add-name').value = '';
+                document.getElementById('add-desc').value = '';
+                document.getElementById('add-progress').value = '';
+                clearSelectedTags();
+            }, 200);
+        }
+
+        function submitNewItem() {
+            const name = document.getElementById('add-name').value.trim();
+            const desc = document.getElementById('add-desc').value.trim();
+            const progress = document.getElementById('add-progress').value.trim();
+            
+            if(!name) {
+                alert("请输入看单项目名称！");
+                return;
+            }
+
+            const newItem = createItem(name, desc, activeType, {
+                progress,
+                tags: getSelectedTags()
+            });
+
+            currentData[activeType].unshift(newItem); // 新增内容置顶
+            moveReadItemsToBottom();
+            saveData();
+            closeAddModal();
+            
+            // 如果处于搜索状态，新增完后自动清空搜索以便看到新加的内容
+            if (searchQuery) {
+                clearSearch();
+            } else {
+                renderList();
+                drawWheel();
+            }
+            updateStatsBar();
+        }
+
+        function openBatchModal() {
+            document.getElementById('batch-tip').innerText = activeType === 'book' ? '每行一本书，会自动去重并导入书单。' : '每行一部电影，会自动去重并导入电影单。';
+            const modal = document.getElementById('batch-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeBatchModal() {
+            const modal = document.getElementById('batch-modal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('batch-input').value = '';
+            }, 200);
+        }
+
+        function submitBatchImport() {
+            const input = document.getElementById('batch-input').value;
+            const lines = input.split(/\n+/).map(line => line.trim()).filter(Boolean);
+            if (!lines.length) {
+                alert('请先粘贴要导入的内容。');
+                return;
+            }
+
+            const existing = new Set((currentData[activeType] || []).map(item => normalizeName(item.name)));
+            let added = 0;
+            lines.forEach(name => {
+                const key = normalizeName(name);
+                if (!key || existing.has(key)) return;
+                currentData[activeType].unshift(createItem(name, '', activeType));
+                existing.add(key);
+                added++;
+            });
+
+            moveReadItemsToBottom();
+            saveData();
+            closeBatchModal();
+            renderList();
+            drawWheel();
+            updateStatsBar();
+            alert(`已导入 ${added} 项，重复项已跳过。`);
+        }
+
+        function openDetailsModal(index) {
+            const item = currentData[activeType][index];
+            if(!item) return;
+            activeDetailsIndex = index;
+            
+            document.getElementById('modal-title').innerText = item.name;
+            document.getElementById('modal-desc').innerText = item.desc || '暂无更多补充介绍说明。';
+            document.getElementById('modal-cover').src = item.cover;
+            document.getElementById('modal-progress-input').value = item.progress || '';
+            updateAddModalLabels();
+
+            const modalTags = document.getElementById('modal-tags');
+            modalTags.innerHTML = (item.tags || []).map(tag => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-500">${escapeHtml(tag)}</span>`).join('');
+
+            const badge = document.getElementById('modal-badge');
+            if (activeType === 'book') {
+                badge.innerText = '📚 专属藏书项';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600';
+            } else {
+                badge.innerText = '🎬 推荐影视项';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600';
+            }
+
+            const statusBadge = document.getElementById('modal-status-badge');
+            if(item.isRead) {
+                statusBadge.innerText = activeType === 'book' ? '✅ 状态：已读' : '✅ 状态：已看';
+                statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-green-600 border border-green-200';
+            } else {
+                statusBadge.innerText = activeType === 'book' ? '⏳ 状态：未读' : '⏳ 状态：未看';
+                statusBadge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-600 border border-amber-200';
+            }
+
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.firstElementChild.classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function setItemProgressFromModal(value) {
+            if (activeDetailsIndex < 0 || !currentData[activeType][activeDetailsIndex]) return;
+            currentData[activeType][activeDetailsIndex].progress = value.trim();
+            saveData();
+            renderList();
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.firstElementChild.classList.add('translate-y-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+
+        // 统一数据持久化本地落盘
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+        }
+
+        function openDataModal() {
+            updateBackupReminder();
+            const modal = document.getElementById('data-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeDataModal() {
+            const modal = document.getElementById('data-modal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('app-toast');
+            if (!toast) return;
+            clearTimeout(toastTimer);
+            toast.innerText = message;
+            toast.classList.add('toast-enter');
+            toastTimer = setTimeout(() => toast.classList.remove('toast-enter'), 2600);
+        }
+
+        function updateBackupReminder() {
+            const dot = document.getElementById('backup-reminder-dot');
+            if (!dot) return;
+            const lastBackup = Number(localStorage.getItem(LAST_BACKUP_KEY) || 0);
+            const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+            dot.classList.toggle('hidden', Date.now() - lastBackup < thirtyDays);
+        }
+
+        function exportData() {
+            const backup = {
+                app: '随心看单',
+                version: 1,
+                exportedAt: new Date().toISOString(),
+                data: currentData,
+                settings: { readCollapseState }
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const date = new Date().toISOString().slice(0, 10);
+            link.href = url;
+            link.download = `随心看单-备份-${date}.json`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            localStorage.setItem(LAST_BACKUP_KEY, String(Date.now()));
+            updateBackupReminder();
+            showToast('JSON 备份已导出');
+        }
+
+        function chooseImportFile() {
+            document.getElementById('data-import-input').click();
+        }
+
+        function mergeImportedItem(target, incoming) {
+            ['desc', 'cover', 'author', 'director', 'progress'].forEach(field => {
+                if (!target[field] && typeof incoming[field] === 'string') {
+                    target[field] = incoming[field].trim();
+                }
+            });
+            const importedTags = Array.isArray(incoming.tags)
+                ? incoming.tags.filter(tag => typeof tag === 'string' && tag.trim()).map(tag => tag.trim())
+                : [];
+            target.tags = [...new Set([...(target.tags || []), ...importedTags])];
+            target.isFavorite = !!target.isFavorite || incoming.isFavorite === true;
+        }
+
+        function mergeImportedData(payload) {
+            const source = payload && payload.data && typeof payload.data === 'object' ? payload.data : payload;
+            if (!source || (!Array.isArray(source.book) && !Array.isArray(source.movie))) {
+                throw new Error('文件中没有可识别的书单或影单数据。');
+            }
+
+            let added = 0;
+            let merged = 0;
+            ['book', 'movie'].forEach(type => {
+                if (!Array.isArray(source[type])) return;
+                currentData[type] = currentData[type] || [];
+                const existing = new Map(currentData[type].map(item => [normalizeName(item.name), item]));
+
+                source[type].forEach(rawItem => {
+                    if (!rawItem || typeof rawItem.name !== 'string' || !rawItem.name.trim()) return;
+                    const name = rawItem.name.trim();
+                    const key = normalizeName(name);
+                    if (!key) return;
+                    if (existing.has(key)) {
+                        mergeImportedItem(existing.get(key), rawItem);
+                        merged++;
+                        return;
+                    }
+
+                    const imported = normalizeItem({
+                        name,
+                        desc: typeof rawItem.desc === 'string' ? rawItem.desc : '',
+                        cover: typeof rawItem.cover === 'string' ? rawItem.cover : getDefaultCover(type),
+                        isRead: rawItem.isRead === true,
+                        isFavorite: rawItem.isFavorite === true,
+                        progress: typeof rawItem.progress === 'string' ? rawItem.progress : '',
+                        author: typeof rawItem.author === 'string' ? rawItem.author : '',
+                        director: typeof rawItem.director === 'string' ? rawItem.director : '',
+                        tags: Array.isArray(rawItem.tags) ? rawItem.tags.filter(tag => typeof tag === 'string') : []
+                    }, type);
+                    currentData[type].push(imported);
+                    existing.set(key, imported);
+                    added++;
+                });
+                moveReadItemsToBottom(type);
+            });
+
+            saveData();
+            renderList();
+            drawWheel();
+            updateStatsBar();
+            return { added, merged };
+        }
+
+        async function importDataFile(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+            try {
+                if (file.size > 10 * 1024 * 1024) throw new Error('备份文件过大，请选择小于 10 MB 的 JSON 文件。');
+                const payload = JSON.parse(await file.text());
+                const result = mergeImportedData(payload);
+                closeDataModal();
+                showToast(`导入完成：新增 ${result.added} 项，合并 ${result.merged} 项`);
+            } catch (error) {
+                alert(`导入失败：${error.message || 'JSON 文件格式不正确。'}`);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        async function installApp() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            const button = document.getElementById('install-app-button');
+            if (button) {
+                button.classList.add('hidden');
+                button.classList.remove('flex');
+            }
+        }
+
+        function registerServiceWorker() {
+            if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+            navigator.serviceWorker.register('./service-worker.js').catch(error => {
+                console.warn('Service Worker 注册失败：', error);
+            });
+        }
+
+        // 多维度全局页脚数据看板更新
+        function updateStatsBar() {
+            const items = currentData[activeType] || [];
+            const done = items.filter(item => item.isRead).length;
+            const pending = items.length - done;
+            const isBook = activeType === 'book';
+
+            document.getElementById('stat-total').innerText = items.length;
+            document.getElementById('stat-total-label').innerText = isBook ? '书单总数' : '电影总数';
+            document.getElementById('stat-pending').innerText = pending;
+            document.getElementById('stat-pending-label').innerText = isBook ? '未读' : '未看';
+            document.getElementById('stat-done').innerText = done;
+            document.getElementById('stat-done-label').innerText = isBook ? '已读' : '已看';
+        }
+    </script>
+
+</body></html>

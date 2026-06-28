@@ -1,0 +1,22 @@
+{
+  "id": "./index.html",
+  "name": "随心看单 - 书单与影单管理",
+  "short_name": "随心看单",
+  "description": "简洁的个人书单与影单管理工具，支持离线使用和本地数据备份。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f4f6",
+  "theme_color": "#4f46e5",
+  "categories": ["books", "entertainment", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%234f46e5'/%3E%3Cpath d='M128 132c48-16 88-8 128 24 40-32 80-40 128-24v250c-48-16-88-8-128 24-40-32-80-40-128-24V132Z' fill='none' stroke='white' stroke-width='30' stroke-linejoin='round'/%3E%3Cpath d='M256 156v250' stroke='white' stroke-width='30'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
